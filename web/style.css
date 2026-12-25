@@ -1,0 +1,968 @@
+/*
+ * One stylesheet for every page.
+ *
+ * The visual system is that of correagallego.com: a neutral gray paper, Inter
+ * for everything that is read, Roboto Serif Light for the voice of the page,
+ * Pagella for mathematics, and navy as the only accent. Structure comes from
+ * hairlines and white space, not from boxes, fills or shadows.
+ *
+ * One rule of color is particular to the calculators. What the reader sets is
+ * blue, and what the engine works out from it is black. A field is therefore
+ * drawn like a reference in running text, blue over a thin blue line.
+ */
+
+/* --- Faces ------------------------------------------------------------- */
+
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/inter-variable.woff2") format("woff2");
+  font-weight: 300 600; font-style: normal; font-display: swap;
+}
+/* For the names of organisms, the one italic outside mathematics. */
+@font-face {
+  font-family: "Inter";
+  src: url("assets/fonts/inter-text-italic.woff2") format("woff2");
+  font-weight: 350; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Serif";
+  src: url("assets/fonts/roboto-serif.woff2") format("woff2");
+  font-weight: 300 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Pagella";
+  src: url("assets/fonts/pagella-math-regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Pagella";
+  src: url("assets/fonts/pagella-math-italic.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+/* System faces scaled to the metrics of the two above, so that no line moves
+   when the real ones arrive. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Helvetica Neue"), local("HelveticaNeue"), local("Arial"), local("Roboto");
+  size-adjust: 108.32%; ascent-override: 89.43%; descent-override: 22.27%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Roboto Serif Fallback";
+  src: local("Georgia");
+  size-adjust: 106.6%; ascent-override: 86.96%; descent-override: 22.89%; line-gap-override: 0%;
+}
+
+/* --- Tokens ------------------------------------------------------------ */
+
+:root {
+  --paper: #f0f0f0;
+  --paper-2: #e8e8e8;
+  --ink: #1e1e1e;
+  --head: #313131;
+  --body: #393939;
+  --muted: #636363;
+  --rule: #dadada;
+  --rule-strong: #868686;
+
+  --link: #1b4b9c;
+  --link-hover: #123472;
+  --link-line: color-mix(in srgb, var(--link) 35%, transparent);
+  /* The line under a field marks where it is, so it needs 3:1. */
+  --field-line: color-mix(in srgb, var(--link) 62%, transparent);
+  /* The site's reading guide, for a note that changes what goes in the flask. */
+  --alert: #9e4318;
+
+  --serif: "Roboto Serif", "Roboto Serif Fallback", Georgia, "Times New Roman", serif;
+  --sans: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --math: "Pagella", Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+
+  --light: 300;
+  --reading: 350;
+  --regular: 400;
+  --medium: 500;
+
+  /* One left edge, and a column for what is set beside one for what follows. */
+  --gutter: clamp(1.3rem, 4vw, 2.2rem);
+  --content: 65rem;
+  --setting: 18.5rem;
+  --gap: 3.6rem;
+  --measure: 42rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  /* Light by design. Declared, so that no browser darkens it on its own. */
+  color-scheme: light;
+  font-size: 17px;
+  font-optical-sizing: auto;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-padding-top: 5rem;
+}
+@media (max-width: 480px) { html { font-size: 16px; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--body);
+  font: var(--reading) 0.95rem/1.6 var(--sans);
+}
+
+.wrap {
+  max-width: calc(var(--content) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+h1, h2, h3, p, ul, ol, dl, blockquote { margin: 0; }
+p { text-wrap: pretty; }
+strong { font-weight: var(--medium); color: var(--ink); }
+
+a {
+  color: var(--link);
+  text-decoration: underline 1px var(--link-line);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s var(--ease);
+}
+a:hover, a:focus-visible {
+  color: var(--link-hover);
+  text-decoration: underline 2px currentColor;
+}
+:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+::selection { background: color-mix(in oklab, var(--link) 18%, transparent); }
+
+sub, sup { font-size: 0.72em; line-height: 0; }
+sub { vertical-align: -0.22em; }
+/* Variables take the italic of the mathematical face, and organisms Inter's. */
+.variable { font-family: var(--math); font-style: italic; }
+.taxon { font-style: italic; }
+.offscreen { position: absolute; left: -9999px; }
+
+.skip-link {
+  position: fixed; top: 0; left: 1rem; z-index: 30;
+  padding: 0.5rem 1rem;
+  background: var(--ink); color: var(--paper);
+  transform: translateY(-120%);
+}
+.skip-link:focus { color: var(--paper); transform: none; }
+
+/* --- Capsule ----------------------------------------------------------- */
+
+.topbar {
+  position: fixed; z-index: 20;
+  top: max(clamp(0.7rem, 1.6vw, 1.2rem), env(safe-area-inset-top));
+  left: 0; right: 0;
+  width: fit-content; max-width: calc(100vw - 1rem);
+  margin-inline: auto; padding: 0 4px;
+  --between: 4px;
+  display: flex; align-items: center; gap: var(--between);
+  /* One row at any width and with any number of entries. Where they do not
+     fit the row scrolls inside the glass, and the names keep their size. */
+  overflow: auto hidden; overscroll-behavior-x: contain; scrollbar-width: none;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 44%, transparent);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 10px 30px rgba(0, 0, 0, 0.1);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+}
+.topbar::-webkit-scrollbar { display: none; }
+/* A veil over the side that has more. It takes no room, lies over the first
+   and the last entry, and is only there while there is something under it. */
+.topbar::before, .topbar::after {
+  content: ""; position: sticky; z-index: 1; flex: none;
+  width: 2.6rem; height: 44px;
+  opacity: 0; pointer-events: none;
+}
+/* The negative margin gives back exactly the width and the gap it took, so
+   the entries keep the 4px between them and the edge of the glass. */
+.topbar::before { left: 0; margin-right: calc(-2.6rem - var(--between)); background: linear-gradient(90deg, var(--paper) 20%, transparent); }
+.topbar::after { right: 0; margin-left: calc(-2.6rem - var(--between)); background: linear-gradient(-90deg, var(--paper) 20%, transparent); }
+@supports (animation-timeline: scroll(nearest inline)) {
+  .topbar::before { animation: veil linear both; animation-timeline: scroll(nearest inline); animation-range: 0 1.5rem; }
+  .topbar::after { animation: veil linear both reverse; animation-timeline: scroll(nearest inline); animation-range: calc(100% - 1.5rem) 100%; }
+}
+@keyframes veil { from { opacity: 0; } to { opacity: 1; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar { background: var(--paper); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .topbar { background: var(--paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.topbar a {
+  position: relative; isolation: isolate;
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; padding: 0 0.85rem;
+  color: var(--ink);
+  font-size: 0.8rem; font-weight: var(--regular); letter-spacing: 0.012em; line-height: 1;
+  text-decoration: none;
+}
+.topbar a::before {
+  content: ""; position: absolute; z-index: -1; inset: 4px 0;
+  border-radius: 999px;
+  transition: background 0.15s var(--ease);
+}
+.topbar a:hover::before, .topbar a:focus-visible::before { background: rgba(255, 255, 255, 0.5); }
+.topbar a[aria-current]::before { background: rgba(255, 255, 255, 0.8); }
+.topbar a:focus-visible { outline-offset: -5px; border-radius: 999px; }
+.topbar .topbar__home { padding: 0; }
+.topbar__mark {
+  width: 24px; height: 24px;
+  background: currentColor;
+  -webkit-mask: url("assets/mark.svg") center / contain no-repeat;
+  mask: url("assets/mark.svg") center / contain no-repeat;
+}
+@media (max-width: 760px) {
+  .topbar { --between: 0px; }
+  .topbar a { padding: 0 9px; font-size: 12.5px; letter-spacing: 0; }
+}
+
+/* --- Masthead ---------------------------------------------------------- */
+
+/* The title stands over what is set, the lede over what follows from it. */
+header.masthead {
+  display: grid;
+  grid-template-columns: var(--setting) minmax(0, 1fr);
+  column-gap: var(--gap);
+  padding: 7.2rem 0 3.4rem;
+}
+header.masthead h1 {
+  color: var(--head);
+  font: var(--light) clamp(1.5rem, 2.7vw, 1.92rem)/1.2 var(--serif);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+header.masthead p.lede { max-width: var(--measure); padding-top: 0.4rem; }
+h2 {
+  margin: 3.4rem 0 0.9rem;
+  color: var(--head);
+  font: var(--light) 1.36rem/1.28 var(--serif);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h2:first-child { margin-top: 0; }
+h3 {
+  margin: 0 0 0.6rem;
+  color: var(--ink);
+  font-size: 0.95rem; font-weight: var(--medium); line-height: 1.4;
+}
+
+p.muted, p.summary {
+  max-width: var(--measure);
+  color: var(--muted);
+  font-size: 0.87rem; line-height: 1.56;
+}
+p.muted { margin-bottom: 1rem; }
+p.summary { margin-top: 1rem; }
+
+/* --- Columns ----------------------------------------------------------- */
+
+.columns {
+  display: grid;
+  grid-template-columns: var(--setting) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+/* The settings stay in view on the pages where they fit in the window. */
+@media (min-width: 901px) and (min-height: 800px) {
+  .panel--stays { position: sticky; top: 5.4rem; }
+}
+@media (max-width: 900px) {
+  .columns, header.masthead { grid-template-columns: minmax(0, 1fr); }
+  .columns { gap: 3rem; }
+  header.masthead { row-gap: 0.9rem; padding: 6.4rem 0 2.4rem; }
+}
+
+/* A tool that has the page to itself, on the same two columns. */
+.subpanel { padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+main > .subpanel + .subpanel { margin-top: 5rem; }
+main > .subpanel > h3 {
+  margin-bottom: 1.2rem;
+  color: var(--head);
+  font: var(--light) 1.36rem/1.28 var(--serif);
+  letter-spacing: -0.01em;
+}
+.subpanel .subpanel { margin-top: 1.6rem; padding-top: 1rem; }
+
+/* --- Settings ---------------------------------------------------------- */
+
+.panel { min-width: 0; padding: 0 2px; }
+.panel h3 { margin: 1.9rem 0 0.4rem; }
+.panel > h3:first-child { margin-top: 0; }
+.panel p.muted { margin: 0.5rem 0 1rem; font-size: 0.8rem; line-height: 1.5; }
+
+.field { margin-bottom: 1.05rem; }
+/*
+ * NOT uppercased. `text-transform: uppercase` maps the micro sign to a Greek
+ * capital mu, so a label reading "(uL)" renders as "(ML)", a unit misread of
+ * three orders of magnitude in a tool built to prevent exactly that.
+ */
+.field > label, fieldset.comparators legend {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem; font-weight: var(--regular); line-height: 1.4;
+}
+
+input:is([type="number"], [type="text"]), select, textarea {
+  width: 100%; min-width: 0; min-height: 40px;
+  padding: 0.3rem 0;
+  border: 0; border-bottom: 1px solid var(--field-line); border-radius: 0;
+  background: transparent;
+  color: var(--link);
+  font: var(--regular) 1rem/1.4 var(--sans);
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; font-variant-numeric: tabular-nums; }
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+select {
+  -webkit-appearance: none; appearance: none;
+  padding-right: 1.1rem;
+  background: linear-gradient(45deg, transparent 50%, var(--link) 50%) right 5px center / 5px 5px no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--link) 50%) right 0 center / 5px 5px no-repeat;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+input:is([type="number"], [type="text"]):hover, select:hover, textarea:hover { border-color: var(--link); }
+input:is([type="number"], [type="text"]):focus, select:focus, textarea:focus {
+  outline: 0;
+  border-color: var(--link); box-shadow: 0 1px 0 var(--link);
+}
+/* A value the field itself rules out, such as a negative volume. */
+input[type="number"]:invalid { border-color: var(--alert); box-shadow: 0 1px 0 var(--alert); color: var(--alert); }
+textarea { field-sizing: content; margin-bottom: 1.3rem; line-height: 1.7; -moz-tab-size: 12; tab-size: 12; resize: vertical; }
+
+::placeholder { color: var(--muted); opacity: 1; }
+
+/* What an instrument or a database wrote. The reader did not set it, so it is
+   ink and not blue, set as the file it is, and ruled as a table of data. */
+textarea.arrives {
+  field-sizing: fixed;
+  height: 13rem; margin: 0.45rem 0 0; padding: 0.6rem 0;
+  border-block: 1px solid var(--rule-strong);
+  color: var(--body);
+  font: 400 0.74rem/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent;
+}
+textarea.arrives:hover { border-color: var(--rule-strong); }
+textarea.arrives:focus { border-color: var(--link); box-shadow: 0 1px 0 var(--link), 0 -1px 0 var(--link); }
+
+.inline { display: flex; gap: 1rem; }
+.inline input { flex: 0 0 5rem; }
+.inline select { flex: 1 1 0; }
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1.05rem 2rem;
+  align-items: end;
+  margin-bottom: 1.05rem;
+}
+/* A tool with the page to itself keeps its fields on the same columns from one
+   row to the next, whatever number of them a row has. */
+main > .subpanel .row { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); }
+main > #od .row { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+main > .subpanel .row--wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.6rem var(--gap); }
+.panel .row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.05rem 1.4rem; }
+.row .field { margin-bottom: 0; }
+
+.ingredient-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 40px;
+  gap: 0 1.6rem;
+  align-items: center;
+}
+.ingredient-row > input { text-align: right; }
+.ingredient-head { color: var(--muted); font-size: 0.8rem; }
+.ingredient-head > span + span, #mpn .ingredient-head > span { text-align: right; }
+#mpn .ingredient-row { grid-template-columns: repeat(3, minmax(0, 1fr)) 40px; }
+/* In the narrow column the compound takes a line and its amount the next. */
+.panel .ingredient-row { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 0.7rem; padding-bottom: 0.7rem; }
+.panel .ingredient-row > select { grid-column: 1 / -1; }
+.panel .ingredient-row > .muted { color: var(--muted); font-size: 0.8rem; }
+@media (max-width: 620px) {
+  main #batch .ingredient-row { grid-template-columns: repeat(2, minmax(0, 1fr)) 40px; padding-bottom: 0.9rem; }
+  main #batch .ingredient-head { padding-bottom: 0; }
+  main .ingredient-row > select { grid-column: 1 / -1; }
+  main #batch .ingredient-head > :first-child { display: none; }
+}
+
+/* A shelf of thirty jars, a window on it, and what is taken down comes first. */
+fieldset.comparators {
+  display: flex; flex-direction: column;
+  max-height: 19rem; margin: 1.6rem 0 0; padding: 0 0 1.6rem; border: 0;
+  overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 2rem), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 2rem), transparent);
+}
+/* Floated, a legend becomes an ordinary item and can stay put as the list moves. */
+fieldset.comparators legend {
+  float: left; order: -2;
+  position: sticky; z-index: 1; top: 0;
+  width: 100%; padding: 0 0 0.4rem;
+  background: var(--paper);
+}
+.checkbox {
+  display: grid;
+  grid-template-columns: 1.05rem minmax(0, 1fr);
+  column-gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.22rem 0;
+  font-size: 0.87rem; line-height: 1.4;
+  cursor: pointer;
+}
+.checkbox input {
+  -webkit-appearance: none; appearance: none;
+  width: 0.86rem; height: 0.86rem; margin: 0;
+  border: 1px solid var(--rule-strong); border-radius: 2px;
+  transform: translateY(0.1rem);
+}
+.checkbox input:checked { border-color: var(--link); background: var(--link); box-shadow: inset 0 0 0 2px var(--paper); }
+.checkbox:has(input:checked) { order: -1; color: var(--link); }
+.checkbox .formula { grid-column: 2; }
+.checkbox:hover input { border-color: var(--link); }
+.row > .checkbox:has(input) { order: 0; padding-bottom: 0.6rem; }
+.checkbox + div:not(.row) { margin-top: 2.2rem; }
+
+.formula { font-variant-numeric: normal; color: var(--muted); font-size: 0.8rem; font-weight: var(--reading); letter-spacing: 0.01em; }
+
+/* --- Buttons ----------------------------------------------------------- */
+
+button {
+  padding: 0.55rem 0;
+  border: 0; background: none;
+  color: var(--link);
+  font: var(--regular) 0.87rem/1.4 var(--sans);
+  text-decoration: underline 1px var(--link-line); text-underline-offset: 3px;
+  cursor: pointer;
+}
+button:hover { color: var(--link-hover); text-decoration: underline 2px currentColor; }
+.actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.5rem; margin-top: 0.7rem; }
+.actions > a { padding: 0.55rem 0; font-size: 0.87rem; font-weight: var(--regular); line-height: 1.4; }
+/* The browser's own file control is there and out of sight; its label is the button. */
+.file { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.55rem 0; color: var(--link); font-size: 0.87rem; font-weight: var(--regular); line-height: 1.4; cursor: pointer; }
+.file input { position: absolute; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.file input::file-selector-button { cursor: pointer; }
+.file > span:last-child { text-decoration: underline 1px var(--link-line); text-underline-offset: 3px; }
+.file:hover { color: var(--link-hover); }
+.file:hover > span:last-child { text-decoration: underline 2px currentColor; }
+.file:has(:focus-visible) { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+/* An icon takes the color of the text beside it, which always says the same. */
+.icon {
+  flex: none; width: 16px; height: 16px;
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.icon--copy { --icon: url("assets/icons/copy.svg"); }
+.icon--download { --icon: url("assets/icons/download.svg"); }
+.icon--upload { --icon: url("assets/icons/upload.svg"); }
+.icon--keep { --icon: url("assets/icons/keep.svg"); }
+.icon--print { --icon: url("assets/icons/print.svg"); }
+.icon--add { --icon: url("assets/icons/add.svg"); }
+.icon--remove { --icon: url("assets/icons/remove.svg"); }
+
+/* Said on the button that was pressed, in ink and not in the color of a link. */
+button.is-done { color: var(--ink); text-align: left; text-decoration-color: transparent; }
+button.is-done::before {
+  content: ""; display: inline-block; width: 0.8em; height: 0.8em; margin-right: 0.35em;
+  background: currentColor;
+  -webkit-mask: url("assets/icons/done.svg") center / contain no-repeat;
+  mask: url("assets/icons/done.svg") center / contain no-repeat;
+}
+
+button.add { display: inline-flex; align-items: center; gap: 0.45rem; }
+.add .icon { width: 13px; height: 13px; }
+/* A cross at the end of its line, quiet until it is pointed at. */
+button.remove {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; min-height: 40px; padding: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  transition: color 0.15s var(--ease), background 0.15s var(--ease);
+}
+.remove .icon { width: 16px; height: 16px; }
+button.remove:hover, button.remove:focus-visible { background: var(--paper-2); color: var(--alert); }
+
+/* Exports: one line per verb, said once, and what it applies to. */
+.export-block { max-width: var(--measure); margin-top: 1.9rem; }
+.export {
+  display: grid;
+  grid-template-columns: 7.2rem minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
+}
+.export__verb { display: flex; align-self: start; align-items: center; gap: 0.6rem; padding: 0.55rem 0; color: var(--ink); font-size: 0.87rem; line-height: 1.4; }
+.export .actions { margin-top: 0; }
+.export-note { padding-top: 0.9rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.8rem; line-height: 1.56; }
+.export-note code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; overflow-wrap: anywhere; }
+
+/* It changes the notes and the methods paragraph, so it says so. */
+.lang-toggle { display: flex; align-items: baseline; gap: 1.1rem; margin-bottom: 0.9rem; }
+.lang-toggle::before { content: "Notes in"; color: var(--muted); font-size: 0.8rem; }
+.lang-toggle button[aria-pressed="false"] { color: var(--muted); text-decoration-color: transparent; }
+.lang-toggle button[aria-pressed="false"]:hover { color: var(--link); text-decoration-color: currentColor; }
+
+/* --- Answers ----------------------------------------------------------- */
+
+.headline {
+  color: var(--ink);
+  font: var(--light) clamp(1.9rem, 4.4vw, 2.5rem)/1.15 var(--serif);
+  letter-spacing: -0.02em;
+}
+
+.headline-unit { margin-left: 0.15rem; color: var(--muted); font: var(--reading) 1rem/1.4 var(--sans); letter-spacing: 0; }
+.headline-sub { max-width: var(--measure); margin: 0.6rem 0 1.5rem; }
+/* In a tool of its own the figure stands on the left and its notes beside it. */
+:is(#prepare, #plate, #mpn, #od, #series, #replicates, #buffer, #compound, #medium, #experiment) > div:last-child { margin-top: 2.4rem; }
+#batch > div:last-child { margin-top: 2.4rem; }
+@media (min-width: 901px) {
+  :is(#prepare, #plate, #mpn, #od, #compound, #medium) > div:last-child {
+    display: grid;
+    grid-template-columns: minmax(0, 27rem) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--gap);
+  }
+  :is(#prepare, #plate, #mpn, #od, #compound, #medium) > div:last-child > * { grid-column: 1; }
+  :is(#prepare, #plate, #mpn, #od, #compound, #medium) > div:last-child > :is(ul.warnings, p.muted) { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
+  :is(#prepare, #plate, #mpn, #od, #compound, #medium) > div:last-child > details { grid-column: 1 / -1; }
+}
+
+/* The way to each panel. The name is what is pressed; the answer beside it is
+   context, in the size of a label and in gray, so that it is read below. */
+.panel-nav { display: grid; align-items: start; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); gap: 0 2rem; margin-bottom: 1.8rem; }
+.panel-nav button { display: block; padding: 0.45rem 0; font-size: 0.8rem; line-height: 1.5; text-align: left; text-decoration: none; }
+.panel-nav__name { display: block; text-decoration: underline 1px var(--link-line); text-underline-offset: 3px; }
+.panel-nav button:hover .panel-nav__name { text-decoration: underline 2px currentColor; }
+.panel-nav__answer { color: var(--muted); font-weight: var(--reading); }
+.panel-nav__answer .headline-unit { margin: 0; font: inherit; }
+.subpanel > h3:focus { outline: 0; }
+
+/* On the design page the answer stands on the left, and what it rests on, a
+   table to pipette from or a curve, beside it. */
+@media (min-width: 901px) {
+  :is(#series, #replicates) > div:last-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--gap);
+  }
+  :is(#series, #replicates) > div:last-child > * { grid-column: 1; }
+  :is(#series, #replicates) > div:last-child > :is(.table-scroll, .figure) { grid-column: 2; grid-row: 1 / span 4; margin-block: 0.4rem 0; }
+  :is(#series, #replicates) > div:last-child > :is(details, p.error:only-child) { grid-column: 1 / -1; }
+  /* In the narrow column a note goes under its name. */
+  :is(#series, #replicates) ul.warnings li { grid-template-columns: minmax(0, 1fr); }
+  :is(#series, #replicates) ul.warnings .warning-text { grid-column: 1; }
+}
+
+/* Ruled above, below and under the head, as in print. */
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+td { font-variant-numeric: tabular-nums; }
+table.results { border-block: 1px solid var(--head); font-size: 0.87rem; }
+table.results th, table.results td { padding: 0.62rem 0 0.62rem 0.75rem; text-align: right; white-space: nowrap; }
+table.results thead th {
+  border-bottom: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-size: 0.8rem; font-weight: var(--medium); line-height: 1.35;
+  vertical-align: bottom;
+}
+table.results .col-label { white-space: normal; }
+table.results tbody tr + tr > * { border-top: 1px solid var(--rule); }
+table.results tr > :first-child {
+  min-width: 8.6rem; padding-left: 0;
+  font-weight: var(--reading); text-align: left; white-space: normal;
+}
+table.results thead tr > :first-child { font-weight: var(--medium); }
+table.results td.formula { min-width: 9rem; white-space: normal; }
+/* A column of words, not of quantities: it reads from the left and it
+   wraps. The default is right-aligned and nowrap, which is right for a
+   number and unreadable for a sentence. */
+table.results th.col-text, table.results td.col-text { text-align: left; white-space: normal; }
+.col-label, .col-unit, .compound-name, th .formula { display: block; }
+.col-unit { color: var(--muted); font-weight: var(--reading); }
+.compound-name { color: var(--ink); }
+/* The figure the reader came for is set in ink and weight, with no fill. */
+table.results td.primary { color: var(--ink); font-weight: var(--medium); }
+table.results tr.reference-row th[scope="row"] { color: var(--ink); font-weight: var(--medium); }
+.badge { display: block; color: var(--muted); font-size: 0.8rem; font-weight: var(--reading); }
+.badge::first-letter { text-transform: uppercase; }
+
+/* A quantity takes figures of one width; a date or a name takes its own. */
+table.results td.col-text { font-variant-numeric: normal; }
+table.results td:has(> .remove) { padding-block: 0; }
+#experiment .field { max-width: 27rem; }
+#medium textarea.arrives { height: 8rem; }
+#gathered td:nth-child(2) { white-space: nowrap; }
+#checklist td:nth-child(2) { color: var(--muted); }
+#checklist :is(th, td):nth-child(3) { width: 44%; padding-right: 1.6rem; }
+#checklist tr:has(.mark:not(.mark--full)) td:nth-child(3) { color: var(--muted); }
+#checklist tbody > tr > * { vertical-align: baseline; }
+/* Full once a result fills the category, open until then. */
+.mark { display: inline-block; width: 10px; height: 10px; margin-right: 0.6em; border: 1px solid var(--rule-strong); border-radius: 50%; }
+.mark--full { border-color: var(--ink); background: var(--ink); }
+/* On a phone four columns of words leave none of them room, so a category is
+   a short block instead of a line. */
+@media (max-width: 620px) {
+  #checklist thead { display: none; }
+  #checklist :is(table, tbody) { display: block; }
+  #checklist tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; padding: 0.8rem 0; }
+  #checklist tbody tr + tr { border-top: 1px solid var(--rule); }
+  #checklist tbody tr > :is(th, td):nth-child(n) { width: auto; padding: 0; border: 0; }
+  #checklist tbody th { color: var(--ink); font-weight: var(--medium); }
+  #checklist tbody tr > td:nth-child(n + 3) { grid-column: 1 / -1; padding-left: calc(10px + 0.6em); }
+  #checklist td:nth-child(4)::before { content: "Still to record: "; color: var(--muted); }
+}
+.table-scroll + .intermediate { margin-top: 1rem; }
+
+table.figures { max-width: 34rem; margin: 0 0 1.4rem; border-block: 1px solid var(--rule); font-size: 0.87rem; }
+table.figures tr + tr > * { border-top: 1px solid var(--rule); }
+table.figures th { padding: 0.5rem 1.5rem 0.5rem 0; color: var(--body); font-weight: var(--reading); text-align: left; }
+table.figures td { padding: 0.5rem 0; color: var(--ink); font-weight: var(--regular); font-variant-numeric: normal; text-align: right; }
+
+/* --- Figures ----------------------------------------------------------- */
+
+.figure { margin: 1.6rem 0 2rem; }
+.figure__panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.6rem 2.4rem; }
+.figure__panel { min-width: 0; min-height: 236px; }
+figcaption { max-width: var(--measure); margin-top: 0.7rem; color: var(--muted); font-size: 0.87rem; line-height: 1.56; }
+.plot { display: block; max-width: 100%; height: auto; }
+.plot text { fill: var(--body); font: var(--regular) 11px var(--sans); font-variant-numeric: tabular-nums; }
+.plot__title text { fill: var(--head); font-size: 13px; letter-spacing: -0.012em; }
+.plot .plot__letter { font-weight: var(--medium); }
+.plot .run-variable { font: italic 1.12em var(--math); }
+.plot .run-sub, .plot .run-sup { font-size: 0.7em; }
+.plot__axis { fill: none; stroke: var(--rule-strong); }
+.plot__curve { fill: none; stroke: var(--head); stroke-width: 1.6; stroke-linejoin: round; }
+.plot__curve--soft { stroke: var(--rule-strong); }
+.plot__line--own { stroke: var(--link); stroke-width: 1; }
+/* A threshold is dashed, so it is not read as one of the curves. */
+.plot__line--soft { stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 2 3; }
+.plot__band { fill: var(--paper-2); }
+.plot__leader { fill: none; stroke: var(--rule-strong); stroke-width: 0.75; }
+.plot__mark { fill: var(--head); stroke: var(--paper); stroke-width: 1.5; }
+.plot__mark--own { fill: var(--link); }
+.plot__mark--open { fill: var(--paper); stroke: var(--head); }
+/* The paper around the letters keeps a name legible where it has to cross a line. */
+.plot .plot__label { fill: var(--head); font-size: 12px; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+.plot .plot__label--own { fill: var(--link); }
+.plot .plot__label--soft { fill: var(--muted); }
+.plot__guide { stroke: var(--alert); stroke-dasharray: 3 2; pointer-events: none; }
+.plot .plot__reading { fill: var(--alert); }
+
+/* --- Plate map --------------------------------------------------------- */
+
+/* The map and its key are one figure: beside each other where there is room,
+   the key under the map where there is not. */
+.plate-figure { display: flex; flex-wrap: wrap; gap: 1.4rem var(--gap); margin: 1.6rem 0 2.2rem; }
+.plate-map { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent; }
+.plate-figure > div:last-child { flex: 1 1 12rem; }
+.plate { display: block; }
+.plate text { fill: var(--muted); font: var(--regular) 11px var(--sans); font-variant-numeric: tabular-nums; }
+.plate__outline { fill: none; stroke: var(--rule-strong); }
+.plate__well { stroke: var(--ink); stroke-width: 0.75; }
+/* Even steps of lightness, which is what keeps them apart on a laser printer. */
+.plate__well--tone1 { fill: var(--paper); }
+.plate__well--tone2 { fill: #c9c9c9; }
+.plate__well--tone3 { fill: #9d9d9d; }
+.plate__well--tone4 { fill: #5c5c5c; }
+.plate__well--tone5 { fill: var(--ink); }
+.plate__again { fill: none; stroke: var(--ink); stroke-width: 0.75; }
+.plate__again--on-dark { stroke: var(--paper); }
+.plate__water { fill: none; stroke: var(--rule-strong); stroke-width: 0.75; }
+.plate__none { fill: var(--rule-strong); }
+.plate .plate__index { fill: var(--ink); font-weight: var(--medium); }
+.plate .plate__index--on-dark { fill: var(--paper); }
+
+ol.plate-key {
+  margin: 0; padding: 1.5rem 0 0;
+  list-style: none; font-size: 0.87rem; line-height: 1.4;
+}
+ol.plate-key li {
+  display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 0.65rem; align-items: center;
+  padding: 0.24rem 0; break-inside: avoid; overflow-wrap: anywhere;
+}
+ol.plate-key--long { columns: 11rem; column-gap: 1.6rem; }
+.print-only { display: none; }
+
+/* The plate that came back. The three tools above run down the page, from what
+   is set to what to do. Here a file comes in from the side and lands on the
+   plate they made. */
+.arrival { display: grid; grid-template-columns: var(--setting) minmax(0, 1fr); gap: 0 var(--gap); }
+.arrival > * { min-width: 0; }
+.arrival .field { margin-bottom: 0.4rem; }
+.arrival__details { grid-column: 1 / -1; }
+.arrival__details > .table-scroll { margin-top: 1rem; }
+.arrival .plate-figure { margin-top: 0; }
+.arrival__plate .headline-sub { margin-bottom: 0.4rem; }
+.arrival__plate .actions { margin: 0 0 1.4rem; }
+.arrival .plate-figure figcaption { flex: 1 1 11rem; margin-top: 1.5rem; }
+.plate__read { stroke: var(--rule-strong); stroke-width: 0.75; }
+.plate__waiting { fill: none; stroke: var(--rule-strong); stroke-width: 0.75; }
+.plate__absent { fill: none; stroke: var(--alert); stroke-width: 1.2; stroke-dasharray: 2.5 2.5; }
+.plate .plate__index--waiting { fill: var(--muted); }
+.plate-scale { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.7rem; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.plate-scale__bar { flex: 0 0 4.6rem; height: 0.62rem; border: 1px solid var(--rule-strong); border-radius: 999px; background: linear-gradient(90deg, rgb(240 240 240), rgb(30 30 30)); }
+.plate-scale--absent { color: var(--alert); }
+@media (max-width: 900px) { .arrival { grid-template-columns: minmax(0, 1fr); row-gap: 1.6rem; } }
+
+/* --- Notes ------------------------------------------------------------- */
+
+.table-scroll + ul.warnings { margin-top: 1.8rem; }
+ul.warnings { margin: 0; padding: 0; border-top: 1px solid var(--rule); list-style: none; }
+ul.warnings + ul.warnings { border-top: 0; }
+ul.warnings li {
+  display: grid;
+  grid-template-columns: 5.6rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.87rem; line-height: 1.56;
+}
+.severity { color: var(--muted); font-weight: var(--medium); }
+li[data-severity="warn"] .severity { color: var(--ink); }
+li[data-severity="error"] .severity { color: var(--alert); }
+.warning-text, .citation-line { grid-column: 2; max-width: var(--measure); }
+.citation-line { color: var(--muted); font-size: 0.8rem; }
+
+[data-lang="en"] .warning-text[lang="es"], [data-lang="es"] .warning-text[lang="en"],
+[data-lang="en"] blockquote[lang="es"], [data-lang="es"] blockquote[lang="en"] { display: none; }
+
+p.error { max-width: var(--measure); color: var(--alert); font-weight: var(--regular); }
+.intermediate { margin-top: 0.4rem; max-width: var(--measure); font-size: 0.87rem; }
+
+.estimator { padding: 1.1rem 0; border-top: 1px solid var(--rule); font-size: 0.87rem; line-height: 1.56; }
+.estimator:last-child { border-bottom: 1px solid var(--rule); }
+.estimator-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1.5rem; align-items: baseline; margin-bottom: 0.4rem; }
+.estimator-head h3 { margin: 0; }
+.estimator-value { grid-row: span 2; color: var(--ink); font: var(--light) 1.6rem/1.2 var(--serif); letter-spacing: -0.015em; }
+.estimator-source { color: var(--muted); font-size: 0.8rem; }
+.estimator-assumption, .estimator-caveat { max-width: var(--measure); }
+.estimator-caveat { margin-top: 0.4rem; color: var(--muted); }
+
+/* --- Provenance -------------------------------------------------------- */
+
+.provenance-list { border-bottom: 1px solid var(--rule); }
+details.provenance { border-top: 1px solid var(--rule); font-size: 0.87rem; line-height: 1.56; }
+:not(.provenance-list) > details.provenance { margin-top: 1.4rem; border-bottom: 1px solid var(--rule); }
+#sterilisation-note { margin-top: 1.4rem; }
+details.provenance summary {
+  position: relative;
+  padding: 0.7rem 1.6rem 0.7rem 0;
+  color: var(--ink); font-weight: var(--regular);
+  list-style: none; cursor: pointer;
+}
+details.provenance summary::-webkit-details-marker { display: none; }
+/* A plus that loses its upright when the block opens. */
+details.provenance summary::before, details.provenance summary::after {
+  content: ""; position: absolute; top: 1.35rem; right: 2px;
+  width: 11px; height: 1px; background: var(--link);
+}
+details.provenance summary::after { transform: rotate(90deg); transition: transform 0.2s var(--ease); }
+details.provenance[open] summary::after { transform: none; }
+details.provenance summary:hover { color: var(--link); }
+p.equation { margin-bottom: 0.7rem; color: var(--ink); font: 1.05rem/1.5 var(--math); overflow-x: auto; }
+p.explanation { max-width: var(--measure); margin-bottom: 0.8rem; }
+ul.citations { margin: 0 0 1rem; padding: 0; list-style: none; }
+li.citation { max-width: var(--measure); margin-bottom: 0.4rem; }
+
+/* Full, half and empty, so the state never depends on color. */
+.status { margin-right: 0.4rem; color: var(--ink); font-weight: var(--medium); white-space: nowrap; }
+.status::before {
+  content: ""; display: inline-block;
+  width: 0.62em; height: 0.62em; margin-right: 0.4em;
+  border: 1px solid currentColor; border-radius: 50%;
+}
+.status-verified::before { background: currentColor; }
+.status-needs-verification::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+/* A convention is not a gap, so it must not look like the empty circle
+   that marks one. A mark placed in the middle on purpose says what it
+   is: somebody put it there. */
+.status-convention::before { background: radial-gradient(currentColor 38%, transparent 42%); }
+
+/* --- Methods and card -------------------------------------------------- */
+
+blockquote.methods { max-width: var(--measure); }
+
+.card { margin-top: 3.4rem; border-block: 1px solid var(--head); padding: 1.5rem 0 1.2rem; }
+.card h3 { color: var(--head); font: var(--light) 1.36rem/1.28 var(--serif); letter-spacing: -0.01em; }
+p.card-meta { max-width: var(--measure); margin-bottom: 1rem; color: var(--muted); font-size: 0.87rem; }
+.card + p { margin-top: 1.4rem; }
+p + ul.warnings { margin-top: 1.4rem; }
+ol.card-list { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+ol.card-list li {
+  position: relative; padding: 0.75rem 0 0.75rem 1.9rem;
+  border-top: 1px solid var(--rule);
+  counter-increment: step;
+}
+ol.card-list li::before {
+  content: counter(step); position: absolute; left: 0;
+  color: var(--muted); font-variant-numeric: tabular-nums;
+}
+ol.card-list .formula { display: block; }
+.card-amount { margin-top: 0.15rem; color: var(--ink); font-weight: var(--medium); font-variant-numeric: tabular-nums; }
+.card-check { color: var(--muted); font-weight: var(--reading); }
+.card-flag { color: var(--alert); font-size: 0.87rem; }
+p.card-sign { margin-top: 0.4rem; padding-top: 1.4rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.87rem; }
+
+/* --- Contents page ----------------------------------------------------- */
+
+/* The logo and the name on a line of their own, then the title beside the
+   text, as on every other page. */
+.brand {
+  grid-column: 1 / -1;
+  display: flex; align-items: flex-end; gap: 0.3em;
+  margin-bottom: 3.2rem;
+  color: var(--ink);
+  font: var(--light) clamp(2.1rem, 4.6vw, 3rem)/1 var(--serif);
+  letter-spacing: -0.02em;
+}
+/* A little taller than the ascender, centered on it as a round letter would be. */
+.brand img { flex: none; width: 0.94em; height: 0.94em; margin-bottom: -0.015em; }
+.masthead--contents h1 { max-width: 15em; }
+.lede__key { display: block; margin-top: 0.8rem; }
+.lede__own { color: var(--link); }
+.contents { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--rule); }
+.contents li {
+  position: relative;
+  display: grid;
+  grid-template-columns: calc(var(--setting) + var(--gap)) minmax(0, 1fr) 4.6rem;
+  align-items: baseline;
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--rule);
+}
+.contents h3 { margin: 0; font: var(--light) 1.36rem/1.28 var(--serif); letter-spacing: -0.01em; }
+/* The drawing ends on the right edge, so titles keep the left one. */
+.contents img { display: block; width: 3.5rem; height: 3.5rem; place-self: center end; }
+.contents a { color: var(--head); text-decoration: none; transition: color 0.15s var(--ease); }
+/* The whole line leads to the calculator. */
+.contents a::after { content: ""; position: absolute; inset: 0; }
+.contents li:hover a { color: var(--link); }
+.contents a:focus-visible { outline: 0; }
+.contents a:focus-visible::after { outline: 2px solid var(--link); outline-offset: -2px; }
+.section { display: grid; grid-template-columns: var(--setting) minmax(0, var(--measure)); column-gap: var(--gap); margin-top: 4.5rem; }
+.section h2 { margin: 0; }
+/* A section that runs to several paragraphs needs them set apart; the
+   single-paragraph ones are unaffected. */
+.section > div > p + p { margin-top: 0.8rem; }
+.section .figure { margin: 2rem 0 0; }
+.section .figure img { display: block; width: 100%; height: auto; }
+.section .status { margin-right: 0; }
+@media (max-width: 900px) {
+  .section { grid-template-columns: minmax(0, 1fr); row-gap: 0.4rem; }
+  .contents li { grid-template-columns: minmax(0, 1fr) 3.5rem; gap: 0.4rem 1.6rem; }
+  .contents p { grid-row: 2; }
+  .contents img { grid-column: 2; grid-row: 1 / span 2; place-self: start end; }
+  .brand { margin-bottom: 1.6rem; }
+}
+
+/* --- Close ------------------------------------------------------------- */
+
+.colophon {
+  max-width: var(--measure);
+  margin-top: 4.5rem; margin-left: calc(var(--setting) + var(--gap));
+  color: var(--muted); font-size: 0.87rem; line-height: 1.56;
+}
+/* Said before the tool and not after it, because it is about using it at all. */
+.colophon--lead { margin-top: 0; margin-bottom: 3.4rem; }
+.colophon p + p { margin-top: 0.8rem; }
+.colophon em { color: var(--ink); font-style: normal; }
+@media (max-width: 900px) { .colophon { margin-left: 0; } }
+
+footer.foot { margin-top: 5rem; border-top: 1px solid var(--rule); background: var(--paper-2); font-size: 0.8rem; }
+footer.foot .wrap { display: flex; flex-wrap: wrap; gap: 0.3rem 1.8rem; padding-block: 1.7rem; }
+/* Said on every page, because a tool that may be wrong should say so where
+   it is used and not only where it is introduced. */
+.foot__status { color: var(--muted); }
+@media (min-width: 720px) { .foot__status { margin-left: auto; } }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* --- Print ------------------------------------------------------------- */
+
+/* Black on white, every size in points, with what was set as well as what
+   came of it, because a result without its inputs cannot be repeated. */
+@media print {
+  /* The paper is white here, and so is everything drawn in its color. */
+  :root { --paper: #fff; --paper-2: #f2f2f2; --ink: #000; --head: #000; --body: #000; --link: #000; --muted: #444; --rule: #bbb; --rule-strong: #777; }
+  @page { margin: 18mm 16mm; }
+  html { font-size: 10.5pt; }
+  body { background: #fff; color: #000; }
+  .topbar, .panel-nav, .skip-link, .actions, .export-block, .contents img, .lang-toggle, .foot, .colophon, .provenance-list,
+  details.provenance, h2:has(+ .provenance-list), h2:has(+ p + .provenance-list), p:has(+ .provenance-list),
+  .ingredient-row > button, .checkbox:not(:has(input:checked)) { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  header.masthead, .columns { display: block; padding: 0; }
+  header.masthead { margin-bottom: 14pt; }
+  .panel { position: static; max-height: none; margin-bottom: 16pt; columns: 2; }
+  .field, .checkbox, .ingredient-row, ul.warnings li, ol.card-list li, .estimator, tr { break-inside: avoid; }
+  h2, h3, .headline, .headline-sub { break-after: avoid; }
+  h2 { margin-top: 20pt; }
+  .headline { font-size: 21pt; }
+  .headline-sub { margin-bottom: 10pt; }
+  .estimator { padding: 7pt 0; }
+  table.figures th, table.figures td { padding-block: 3.2pt; }
+  /* Whole where they fit on a page; a longer table still breaks, with its head. */
+  table.results:not(.wells), table.figures, .ingredient-rows, .ingredient-head,
+  .section:not(:has(.figure)) { break-inside: avoid; }
+  h2 + p.muted { break-after: avoid; }
+  p, blockquote { orphans: 3; widows: 3; }
+  .lede__key { display: none; }
+  .ingredient-head { break-after: avoid; }
+  ul.warnings li { padding: 5pt 0; }
+  .section { margin-top: 24pt; }
+  .contents li { padding: 8pt 0; }
+  /* How to fill in a field is of no use once it is filled in. */
+  .panel p.muted { display: none; }
+  input:is([type="number"], [type="text"]), select, textarea { min-height: 0; border: 0; background: none; color: #000; }
+  .table-scroll { overflow: visible; }
+  .figure, .plate-figure { break-inside: avoid; }
+  /* The map is one piece with its key, at a size a plate can be read from. */
+  .plate-figure { gap: 10pt 24pt; margin: 8pt 0 12pt; }
+  .plate-map { overflow: visible; }
+  .plate-map .plate { max-width: 100%; height: auto; }
+  .plate, ol.plate-key { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  ol.plate-key { padding-top: 14pt; font-size: 9pt; }
+  ol.plate-key li { padding: 1.5pt 0; }
+  /* A long list: its head on every page, a row never cut, and the rows of the
+     plate kept together by a little air rather than by rules. */
+  table.print-only { display: table; }
+  table.results thead { display: table-header-group; }
+  table.results.wells { width: 60%; break-before: page; font-size: 9pt; }
+  table.results.wells :is(th, td) { padding: 1pt 0 1pt 5pt; line-height: 1.25; text-align: left; }
+  table.results.wells tr > :first-child { min-width: 4em; padding-left: 0; }
+  table.results.wells tbody tr + tr > * { border-top: 0; }
+  table.results.wells tbody + tbody { border-top: 0.5pt solid var(--rule); }
+  .subpanel, .subpanel .subpanel { padding-top: 10pt; }
+  main > .subpanel + .subpanel { margin-top: 22pt; }
+  /* The panel that only offers the exports. A tool has an id and stays,
+     even when its exports stand inside it. */
+  main > .subpanel:not([id]):has(.export-block) { display: none; }
+  main > .subpanel[id] .row:not(.row--wide) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6pt 10pt; }
+  main > .subpanel :is(input, select) { padding-right: 0; font-size: 8.8pt; }
+  .row { break-inside: avoid; margin-bottom: 6pt; }
+  /* A button, an example inside an empty field and a paste box still empty. */
+  .field > button, #medium:has(textarea:placeholder-shown) { display: none; }
+  ::placeholder { color: transparent; }
+  textarea.arrives { display: none; }
+  textarea { resize: none; }
+  /* The key under the map gives the same names, with their numbers. */
+  .field:has(#treatment-names) { display: none; }
+  /* A file is not printed on paper, and a panel still waiting for one says nothing. */
+  .arrival__file, #readings.is-waiting, .file, .remove { display: none !important; }
+  .arrival, :is(#series, #replicates) > div:last-child { display: block; }
+  .plate-scale__bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table.results th, table.results td { padding: 4pt 0 4pt 5pt; }
+  .card { break-inside: avoid; }
+  /* The card alone, with the notes that change what goes in the flask. */
+  [data-print="card"] :is(header.masthead, .panel, #output h2, .table-scroll, blockquote, p.summary, p.muted, li[data-severity="info"], .figure, .headline, .headline-sub) { display: none !important; }
+  [data-print="card"] main { display: flex; flex-direction: column; }
+  [data-print="card"] #card { order: -1; }
+  [data-print="card"] .card { margin-top: 0; margin-bottom: 16pt; }
+}
+

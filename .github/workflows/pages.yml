@@ -1,0 +1,91 @@
+# Builds the site and publishes it to GitHub Pages.
+#
+# The site is not in the repository. `dist/` is generated and ignored, so
+# something has to run the build, and that something is this file: GitHub
+# lends a clean machine for a few minutes, runs these steps on it, and
+# throws it away.
+#
+# The order of the steps is the point. The checks come before the build,
+# and every one of them can stop the run, so a change that breaks a number
+# does not reach the published site. Up to now that depended on somebody
+# remembering to run them.
+
+name: Build and publish the site
+
+on:
+  push:
+    branches: [main]
+  # Lets you run it by hand from the Actions tab, which is useful the first
+  # time and when nothing has changed but something needs rebuilding.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  # Pages verifies the deployment came from this workflow rather than from
+  # a stored secret, and this is what lets it.
+  id-token: write
+
+# One publish at a time. If two pushes land close together the newer one
+# waits rather than racing; it does not cancel the older, because a
+# half-finished deployment is worse than a slow one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The engine runs TypeScript natively, with no compile step and no
+      # bundler, which is why 24 is a floor and not a preference.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      # `ci` rather than `install`: it installs exactly what the lock file
+      # pins and fails if the two disagree, so the build cannot quietly
+      # pick up a different version of anything.
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # 423 tests. The one that compiles every exported document with
+      # pdflatex skips itself here, because TeX is not on the runner and
+      # installing it would add a gigabyte to every run for a check that is
+      # better done locally. Everything else runs.
+      - name: Test
+        run: npm test
+
+      # The provenance audit. It fails on a claim marked verified with
+      # nothing to verify it against, on a compound carrying an unsourced
+      # value, and on `src/generated/data.ts` having drifted from the JSON
+      # it is compiled from, which is the silent one: the engine would use
+      # stale numbers while the citable file said something else.
+      - name: Audit the data and its provenance
+        run: npm run audit-data
+
+      - name: Build the site
+        run: npm run build
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    # Separate from the build so that a failed check never reaches this
+    # job, and so the published URL is recorded against the deployment.
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

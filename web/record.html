@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment record</title>
+<meta name="description" content="Several results gathered into one experiment, checked against the minimum information standard, with a warning where two of them disagree.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/roboto-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the record</a>
+<nav class="topbar" aria-label="Calculators">
+  <a class="topbar__home" href="index.html" aria-label="All calculators"><span class="topbar__mark"></span></a>
+  <a href="design.html">Design</a>
+  <a href="carbon.html">Carbon</a>
+  <a href="buffers.html">Buffers</a>
+  <a href="stocks.html">Stocks</a>
+  <a href="limiting.html">Limits</a>
+  <a href="counting.html">Counting</a>
+  <a href="transfer.html">Transfer</a>
+  <a href="chemostat.html">Chemostat</a>
+  <a href="lookup.html">Lookup</a>
+  <a href="record.html" aria-current="page">Record</a>
+</nav>
+
+<div class="wrap">
+<header class="masthead">
+  <h1>Experiment record</h1>
+  <p class="lede">Each calculator fills one or two of the nine categories a growth experiment is expected to report, which is honest and is also the problem. This gathers what you keep from each of them into one experiment, says which categories are still empty, and says where two of your results disagree about the same quantity.</p>
+</header>
+<noscript><p>This page needs JavaScript. It runs in your browser and sends nothing anywhere.</p></noscript>
+<main id="main"></main>
+<div class="colophon">
+  <p>The categories come from MIEO, the minimum information standard for
+  engineered organism experiments, which was built by running factorial
+  experiments over twenty-two factors and keeping the ones whose effects on
+  growth were reproducible. <em>It is a draft standard, at version 0.1, and
+  its authors invite the community to develop it.</em></p>
+  <p>Three of its entries are quantities nobody else computes for you: buffer
+  capacity, osmolality, and the components with their concentrations. The rest
+  are yours. No calculator knows your incubator.</p>
+</div>
+
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; 2026 <a href="https://correagallego.com">Sebastian Correa-Gallego</a></span>
+    <a href="index.html">All calculators</a>
+    <a href="https://github.com/correa-gallego/culture-budget">Source on GitHub</a>
+    <span class="foot__status">This is <a href="index.html#status">in development</a>. Check every number before you rely on it.</span>
+  </div>
+</footer>
+<script type="module" src="web/record-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<path d="M32 32L11.67 23.58" fill="none" stroke="#1e1e1e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 32L23.58 11.67" fill="none" stroke="#1e1e1e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 32L40.42 11.67" fill="none" stroke="#1e1e1e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 32L52.33 23.58" fill="none" stroke="#1e1e1e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="11.67" cy="23.58" r="3" fill="#1e1e1e"/>
+<circle cx="23.58" cy="11.67" r="3" fill="#1e1e1e"/>
+<circle cx="40.42" cy="11.67" r="3" fill="#1e1e1e"/>
+<circle cx="52.33" cy="23.58" r="3" fill="#1e1e1e"/>
+<circle cx="52.33" cy="40.42" r="2.5" fill="none" stroke="#868686" stroke-width="1.4"/>
+<circle cx="40.42" cy="52.33" r="2.5" fill="none" stroke="#868686" stroke-width="1.4"/>
+<circle cx="23.58" cy="52.33" r="2.5" fill="none" stroke="#868686" stroke-width="1.4"/>
+<circle cx="11.67" cy="40.42" r="2.5" fill="none" stroke="#868686" stroke-width="1.4"/>
+<circle cx="32" cy="32" r="4.4" fill="#1b4b9c"/>
+</svg>

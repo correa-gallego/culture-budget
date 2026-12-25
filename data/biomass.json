@@ -1,0 +1,73 @@
+{
+  "$comment": [
+    "Elemental composition of dry biomass, normalized to one carbon.",
+    "EVERY RATIO HERE IS MOLAR: moles of the element per mole of carbon.",
+    "Much of the single-cell literature reports these ratios by WEIGHT, and",
+    "the two differ by the ratio of the atomic masses: a weight P:C of 0.052",
+    "is a molar P:C of 0.0202, not 0.052. This file once carried that exact",
+    "mistake.",
+    "Phosphorus and sulfur carry a central estimate AND a published range,",
+    "because their content tracks growth rate (phosphorus follows ribosome",
+    "content) and the literature spreads by a factor of two to five. The",
+    "central estimate is from a global compilation; the range is the spread",
+    "of sample means in direct single-cell measurement.",
+    "limitingSensitivity() re-runs the analysis at both ends and says whether",
+    "the limiting-nutrient call survives the spread. Yeast still has neither,",
+    "because no yeast-specific source was found; it reports as un-analyzed."
+  ],
+  "version": "0.1.0-draft",
+  "compositions": [
+    {
+      "id": "generic-bacterium",
+      "name": "Generic bacterium",
+      "nameEs": "Bacteria genérica",
+      "H": 1.8,
+      "O": 0.5,
+      "N": 0.2,
+      "P": 0.0238,
+      "S": 0.0095,
+      "sources": [
+        "biomass-ch18o05n02",
+        "xu-2015-stoichiometry",
+        "fagerbakke-1996-elemental"
+      ],
+      "notes": "The textbook default, CH1.8O0.5N0.2, 24.62 g per C-mol ash-free. Reasonable for a fast-growing heterotroph; nitrogen content falls under nitrogen limitation, so it is least reliable in exactly the regime where nitrogen limitation is being tested. Phosphorus and sulfur come from the sources above, each with a published range rather than a single figure: phosphorus content follows ribosome content and therefore growth rate, which is the variable a chemostat sets, so a point estimate would be confidently wrong in exactly the regime the tool is used in. Every figure here is moles per mole of carbon. That is worth saying because the single-cell literature reports these ratios by weight, and reading one as the other overstates phosphorus by a factor of 2.6 and sulfur by 2.7.",
+      "ranges": {
+        "P": {
+          "low": 0.0155,
+          "high": 0.0349,
+          "sources": [
+            "fagerbakke-1996-elemental",
+            "xu-2015-stoichiometry"
+          ],
+          "note": "Both ends are the lowest and highest sample means of direct single-cell X-ray microanalysis (Fagerbakke et al. 1996), converted from the weight ratios that paper reports, 0.040 and 0.090 g P per g C, to the moles-per-mole-carbon basis used here. The global compilation's 0.0238 sits inside them. A 2.3-fold spread, and phosphorus content follows ribosome content and therefore growth rate, so the spread is real variation and not only measurement error."
+        },
+        "S": {
+          "low": 0.006,
+          "high": 0.0315,
+          "sources": [
+            "fagerbakke-1996-elemental",
+            "xu-2015-stoichiometry"
+          ],
+          "note": "The lowest and highest sample means of direct single-cell X-ray microanalysis (Fagerbakke et al. 1996), 0.016 and 0.084 g S per g C, converted to the moles-per-mole-carbon basis used here. A 5.3-fold spread, which is why sulfur limitation often cannot be ruled in or out from composition alone. The high end implies about 4% sulfur by dry mass, well above the roughly 1% a laboratory heterotroph analyses at, so the low end is the better central estimate."
+        }
+      }
+    },
+    {
+      "id": "s-cerevisiae",
+      "name": "Saccharomyces cerevisiae",
+      "nameEs": "Saccharomyces cerevisiae",
+      "H": 1.613,
+      "O": 0.557,
+      "N": 0.158,
+      "sources": [
+        "battley-1998-yeast"
+      ],
+      "notes": "Direct chemical analysis of lyophilized commercial baker's yeast, reported as the unit-carbon formula CH1.613O0.557N0.158P0.012S0.003K0.022Mg0.003Ca0.001. Oxygen was measured directly rather than taken by difference, which the authors show matters: by difference it comes out at 30.82% against 34.03% measured, and the error carries into the available-electron count. Lower nitrogen per carbon than the bacterial default, which raises the critical C:N ratio by about a quarter, so using the generic composition for yeast work biases the limiting-nutrient call towards nitrogen. This is one preparation of one strain grown on molasses, not a range, so no sensitivity analysis is offered for it.",
+      "P": 0.012,
+      "S": 0.003,
+      "K": 0.022,
+      "Mg": 0.003
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "$comment": [
+    "What each calculation module rests on.",
+    "",
+    "This file exists because the provenance system had a blind spot. It",
+    "checked that every stored COMPOUND property had a source, and nothing",
+    "checked the EQUATIONS. Modules carrying named published results with",
+    "fitted numerical constants -- the Davies equation, Monod kinetics, the",
+    "Garwood interval, Van Slyke's buffer value -- were added with their",
+    "reasoning in code comments and no citable record anywhere. Ten such",
+    "results across six modules had no provenance of any kind.",
+    "",
+    "Every file matching src/core/*.ts must appear below with a basis:",
+    "  derived  - follows from arithmetic, a chemical formula, or a",
+    "             definition. Checkable by hand, no free parameters, and",
+    "             therefore nothing to cite. `why` must say so concretely.",
+    "  sourced  - carries a published result or a fitted constant. `sources`",
+    "             lists keys into sources.json, and they must all exist.",
+    "",
+    "scripts/audit-data.ts fails on a module that is missing, on a `sourced`",
+    "module citing a source that is not in sources.json, and on a `derived`",
+    "module that does not say why. A new module cannot be added without",
+    "someone answering the question this file asks."
+  ],
+  "version": "1.0.0",
+  "modules": {
+    "src/core/carbon.ts": {
+      "basis": "sourced",
+      "sources": [
+        "heijnen-1992-dissipation"
+      ]
+    },
+    "src/core/chemostat.ts": {
+      "basis": "sourced",
+      "sources": [
+        "monod-1949",
+        "chemostat-productivity-optimum"
+      ]
+    },
+    "src/core/compound.ts": {
+      "basis": "derived",
+      "why": "Applies purity and hydration to the quantities formula.ts derives. The stored properties it carries through (pKa, solubility, density) are sourced per compound in compounds.json, which the audit checks separately."
+    },
+    "src/core/counting.ts": {
+      "basis": "sourced",
+      "sources": [
+        "garwood-1936-poisson",
+        "mpn-likelihood",
+        "plate-count-range-convention"
+      ]
+    },
+    "src/core/design.ts": {
+      "basis": "sourced",
+      "sources": [
+        "fisher-randomisation",
+        "lundholt-2003-edge-effect",
+        "lenth-1989-noncentral-t",
+        "lehr-1992-sample-size",
+        "pipetting-floor-convention"
+      ]
+    },
+    "src/core/document.ts": {
+      "basis": "derived",
+      "why": "The document model and its CSV and JSON serialisers. It formats numbers to significant figures and derives machine-readable column names; it performs no arithmetic on any quantity a calculator produced."
+    },
+    "src/core/documents.ts": {
+      "basis": "derived",
+      "why": "One document builder per calculator. Each assembles already-computed results into the export model; the only arithmetic is scaling a per-liter figure by a batch volume and converting a fraction to a percentage for display."
+    },
+    "src/core/elements.ts": {
+      "basis": "sourced",
+      "sources": [
+        "iupac-2021",
+        "heijnen-roels-reduction"
+      ]
+    },
+    "src/core/formula.ts": {
+      "basis": "derived",
+      "why": "Parsing, and sums over atom counts. Molar mass, carbon content, the degree of reduction and the particle count are each a weighted sum of the parsed atoms; the atomic masses and valences they weight by are sourced in elements.ts. The strong-electrolyte rule for ionBreakdown is a definition, not a measurement: the anion charge follows from electroneutrality."
+    },
+    "src/core/import.ts": {
+      "basis": "derived",
+      "why": "Reading and rewriting formula strings from MediaDive and PubChem, and comparing a molar mass computed here against one reported there. The 0.1% agreement threshold is a stated editorial choice, chosen so an atomic-weight revision passes and a missing water of hydration does not."
+    },
+    "src/core/latex.ts": {
+      "basis": "derived",
+      "why": "Typesetting. It serializes a recipe the other modules computed into a standalone LaTeX document, escaping text and rewriting formulae into mhchem notation. It performs no arithmetic beyond scaling a per-liter figure by the batch volume."
+    },
+    "src/core/library.ts": {
+      "basis": "derived",
+      "why": "Loads and indexes the data files. No arithmetic."
+    },
+    "src/core/limiting.ts": {
+      "basis": "sourced",
+      "sources": [
+        "liebig-law-of-the-minimum"
+      ]
+    },
+    "src/core/plates.ts": {
+      "basis": "derived",
+      "why": "Parsing and arithmetic. Reading a delimited file into rows, joining those rows to a plate map by well name, and computing a mean, a sample standard deviation and their ratio. The pooling of coefficients of variation is the standard weighting by degrees of freedom. Nothing here is measured or fitted, and nothing is a published result: the decision not to fit a growth curve is what keeps it that way."
+    },
+    "src/core/provenance.ts": {
+      "basis": "derived",
+      "why": "Type declarations for the provenance records themselves. No arithmetic."
+    },
+    "src/core/report.ts": {
+      "basis": "derived",
+      "why": "Formatting. It serializes what the other modules computed into a JSON record, a CSV table and a methods paragraph, and performs no arithmetic of its own beyond the ratios already present in the recipe."
+    },
+    "src/core/reporting.ts": {
+      "basis": "sourced",
+      "sources": [
+        "hecht-2018-mieo"
+      ]
+    },
+    "src/core/solution.ts": {
+      "basis": "sourced",
+      "sources": [
+        "davies-1962",
+        "debye-huckel-constant",
+        "van-slyke-1922"
+      ]
+    },
+    "src/core/stats.ts": {
+      "basis": "sourced",
+      "sources": [
+        "wichura-1988-normal-quantile",
+        "lenth-1989-noncentral-t"
+      ]
+    },
+    "src/core/stock.ts": {
+      "basis": "sourced",
+      "sources": [
+        "pipetting-floor-convention"
+      ]
+    },
+    "src/core/transfer.ts": {
+      "basis": "sourced",
+      "sources": [
+        "wahl-2002-bottlenecks",
+        "delaney-2023-infinitesimal",
+        "delaney-2023-factor-two"
+      ]
+    }
+  }
+}

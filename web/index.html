@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculators for designing microbial growth experiments</title>
+<meta name="description" content="Plate layouts and replicate counts, equal-carbon media, buffers, stock solutions, limiting nutrients, counting statistics, serial transfer and chemostats. Source-cited, exports to CSV, JSON and LaTeX, runs in the browser with no server.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/roboto-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to the calculators</a>
+<nav class="topbar" aria-label="Calculators">
+  <a class="topbar__home" href="index.html" aria-label="All calculators" aria-current="page"><span class="topbar__mark"></span></a>
+  <a href="design.html">Design</a>
+  <a href="carbon.html">Carbon</a>
+  <a href="buffers.html">Buffers</a>
+  <a href="stocks.html">Stocks</a>
+  <a href="limiting.html">Limits</a>
+  <a href="counting.html">Counting</a>
+  <a href="transfer.html">Transfer</a>
+  <a href="chemostat.html">Chemostat</a>
+  <a href="lookup.html">Lookup</a>
+  <a href="record.html">Record</a>
+</nav>
+
+<main class="wrap" id="main">
+
+<header class="masthead masthead--contents">
+  <p class="brand"><img src="assets/logo.svg" alt="" width="200" height="200">culture-budget</p>
+  <h1>Calculators for designing microbial growth experiments</h1>
+  <p class="lede">
+    A culture is a budget. Its nutrients, the volume it grows in, the
+    generations it is given and the wells it can fill are all finite, and an
+    experiment decides how they are divided. Most of that is settled before
+    anything is inoculated. These pages work it out at that point, with the
+    equation and the source beside each number.
+    <span class="lede__key"><span class="lede__own">What you set is blue.</span> What follows from it is black.</span>
+  </p>
+</header>
+
+<ul class="contents">
+  <li>
+    <h3><a href="design.html">Experimental design</a></h3>
+    <p>Concentration series and the pipetting that builds them, randomized plate layouts with the seed kept, and the replicate count a comparison actually needs, from the exact non-central t rather than a rule of thumb.</p>
+    <img src="assets/glyphs/design.svg" alt="" width="64" height="64">
+  </li>
+  <li>
+    <h3><a href="carbon.html">Equal-carbon media</a></h3>
+    <p>Match carbon sources on mass, carbon or electrons, with hydration state, purity, counterions, solubility and osmolality taken into account, and see what each basis leaves unmatched.</p>
+    <img src="assets/glyphs/carbon.svg" alt="" width="64" height="64">
+  </li>
+  <li>
+    <h3><a href="buffers.html">Buffers</a></h3>
+    <p>Buffer capacity across the pH range, what to weigh of the acid and of its salt by a proton balance that holds for a polyprotic buffer, and the apparent pKa at the ionic strength of your medium rather than at zero. It also reports the carbon, the ionic strength and the osmolality the buffer itself adds.</p>
+    <img src="assets/glyphs/buffers.svg" alt="" width="64" height="64">
+  </li>
+  <li>
+    <h3><a href="stocks.html">Stock solutions and dilutions</a></h3>
+    <p>What to weigh for a stock, what to pipette for a batch, which components to filter rather than autoclave, and the intermediate dilution to use when an aliquot is too small to pipette.</p>
+    <img src="assets/glyphs/stocks.svg" alt="" width="64" height="64">
+  </li>
+  <li>
+    <h3><a href="limiting.html">Limiting nutrient</a></h3>
+    <p>The Sprengel&ndash;Liebig law of the minimum on an elemental budget. Which resource runs out first, how much biomass it allows, and whether that call survives the published spread in biomass composition.</p>
+    <img src="assets/glyphs/limiting.svg" alt="" width="64" height="64">
+  </li>
+  <li>
+    <h3><a href="counting.html">Counting and calibration</a></h3>
+    <p>Plate counts and most probable numbers with their intervals, and optical density read against a calibration you supply.</p>
+    <img src="assets/glyphs/counting.svg" alt="" width="64" height="64">
+  </li>
+  <li>
+    <h3><a href="transfer.html">Serial transfer</a></h3>
+    <p>Generations per cycle, what a bottleneck costs in adaptation rate, and effective population size by three published estimators that disagree more than twofold, each with its assumption.</p>
+    <img src="assets/glyphs/transfer.svg" alt="" width="64" height="64">
+  </li>
+  <li>
+    <h3><a href="chemostat.html">Chemostat</a></h3>
+    <p>Monod steady states, washout, the most productive dilution rate, and the rate equivalent to a batch protocol.</p>
+    <img src="assets/glyphs/chemostat.svg" alt="" width="64" height="64">
+  </li>
+  <li>
+    <h3><a href="lookup.html">Lookup</a></h3>
+    <p>Any compound, not only the thirty-eight in the library. What follows from its formula is computed and checked against PubChem, and what does not follow from a formula is reported as missing. It is the one page that talks to the internet, and it says so.</p>
+    <img src="assets/glyphs/lookup.svg" alt="" width="64" height="64">
+  </li>
+  <li>
+    <h3><a href="record.html">Experiment record</a></h3>
+    <p>Results from several calculators gathered into one experiment and checked against the nine categories a growth experiment is expected to report. No calculator fills more than two of the nine. It also says where two results disagree about the same quantity.</p>
+    <img src="assets/glyphs/record.svg" alt="" width="64" height="64">
+  </li>
+</ul>
+
+<section class="section">
+  <h2>What a comparison holds constant</h2>
+  <div>
+  <p>
+    Growth experiments compare, and the difference between two cultures is read
+    as biology. That reading holds only as far as everything else was equal,
+    and much of what has to be equal is not written in the protocol. The
+    nutrient meant to limit growth may not be the one that runs out first. A
+    buffer is also a source of ions, and sometimes of carbon. A dilution chosen
+    for convenience sets how many generations pass and how much variation
+    survives each transfer. A count of fifty colonies carries an error near 30%
+    before any treatment is compared, and three replicates may be too few to
+    see the difference that was looked for.
+  </p>
+  <p>
+    None of this is new. It is stoichiometry, kinetics and statistics, and most
+    of it is decades old. What is easy to miss is that these quantities move
+    together, so that fixing one releases another. The calculators report what
+    was held constant and what was not, because a confound that has been
+    measured can at least be discussed.
+  </p>
+  <p>
+    The budget sets what growth is possible. How a cell spends within it is
+    what the experiment is for.
+  </p>
+  <figure class="figure">
+    <picture>
+      <source media="(max-width: 620px)" srcset="assets/same-mass-tall.svg" width="270" height="554">
+      <img src="assets/same-mass.svg" width="605" height="198" loading="lazy" alt="Three panels for glucose, glycerol, ethanol, acetic acid, sodium acetate and sodium acetate trihydrate. At 10 g/L of each, carbon runs from 44% to 130% of glucose. Matched on carbon, the mass to weigh runs from 7.67 to 22.66 g/L. Electrons then still run from 100% to 150%.">
+    </picture>
+    <figcaption>
+      One example, in which the same mass is not the same carbon. a, carbon delivered by 10 g/L of
+      each source, relative to glucose. b, mass that matches the carbon in
+      10 g/L of glucose. c, electrons delivered once carbon is matched.
+      Computed with the <a href="carbon.html">equal-carbon calculator</a>.
+    </figcaption>
+  </figure>
+  </div>
+</section>
+
+<section class="section">
+  <h2>How the numbers are checked</h2>
+  <p>
+    What follows from a chemical formula is computed each time and never
+    stored. Every other number has a record of its source and of whether
+    someone has read it. Where a quantity cannot be computed honestly, such as
+    the final pH of a medium or cells from an optical density without your own
+    calibration, the page says so and gives no number.
+  </p>
+</section>
+
+<section class="section" id="status">
+  <h2>Status</h2>
+  <p>
+    In development and not yet released. The arithmetic is tested, and every
+    source has now been read in the original, but two records are still not
+    plain facts: one is an
+    <span class="status status-open-question">Open question</span>, where the
+    published papers disagree and reading more of them will not settle it, and
+    one is <span class="status status-convention">Chosen here</span>, a figure
+    this project picked rather than took from anywhere. Both say so on the page
+    that uses them. Check anything you are about to weigh or publish against a
+    second calculation. Everything runs in your browser, and nothing you type
+    leaves it, except the name you ask
+    <a href="lookup.html">Lookup</a> to find.
+  </p>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; 2026 <a href="https://correagallego.com">Sebastian Correa-Gallego</a></span>
+    <a href="index.html">All calculators</a>
+    <a href="https://github.com/correa-gallego/culture-budget">Source on GitHub</a>
+    <span class="foot__status">This is <a href="#status">in development</a>. Check every number before you rely on it.</span>
+  </div>
+</footer>
+</body>
+</html>

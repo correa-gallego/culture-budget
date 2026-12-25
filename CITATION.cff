@@ -1,0 +1,78 @@
+cff-version: 1.2.0
+title: "culture-budget: calculators for microbial growth experiment design"
+message: >-
+  If you use these calculators, please cite them with the metadata in this
+  file.
+type: software
+authors:
+  - given-names: "Sebastian"
+    family-names: "Correa-Gallego"
+    orcid: "https://orcid.org/0009-0007-8703-3188"
+repository-code: "https://github.com/correa-gallego/culture-budget"
+url: "https://github.com/correa-gallego/culture-budget"
+abstract: >-
+  Calculators for designing microbial growth experiments. Randomized plate
+  layouts and the replicate count a comparison needs from the exact
+  non-central t; equalizing carbon sources across treatments on carbon or
+  electron equivalents, with correct handling of hydration state and
+  counterions; buffer recipes at the apparent pKa rather than the tabulated
+  one; stock solutions and serial dilutions with the intermediate that makes
+  them pipettable; elemental limiting-nutrient budgets; plate counts and most
+  probable numbers with their intervals; serial transfer generations and
+  effective population size; and Monod chemostat steady states. The plate
+  reader file can be joined back to the layout that produced it. Every stored
+  number carries its source, and every result exports to CSV, JSON and
+  LaTeX.
+keywords:
+  - microbiology
+  - experimental evolution
+  - culture media
+  - chemostat
+  - microbial ecology
+  - stoichiometry
+license: MIT
+version: 0.1.0
+date-released: "2026-12-23"
+references:
+  - type: article
+    authors:
+      - family-names: Wahl
+        given-names: "Lindi M."
+      - family-names: Gerrish
+        given-names: "Philip J."
+      - family-names: Saika-Voivod
+        given-names: Ivan
+    title: "Evaluating the impact of population bottlenecks in experimental evolution"
+    journal: Genetics
+    volume: 162
+    issue: 2
+    start: 961
+    end: 971
+    year: 2002
+    doi: "10.1093/genetics/162.2.961"
+  - type: article
+    authors:
+      - family-names: Wahl
+        given-names: "Lindi M."
+      - family-names: Gerrish
+        given-names: "Philip J."
+    title: "The probability that beneficial mutations are lost in populations with periodic bottlenecks"
+    journal: Evolution
+    volume: 55
+    issue: 12
+    start: 2606
+    end: 2610
+    year: 2001
+    doi: "10.1111/j.0014-3820.2001.tb00772.x"
+  - type: article
+    authors:
+      - family-names: Delaney
+        given-names: Christopher
+      - family-names: Letten
+        given-names: "Andrew D."
+      - family-names: "Engelstädter"
+        given-names: Jan
+    title: "Frequent, infinitesimal bottlenecks maximize the rate of microbial adaptation"
+    journal: Genetics
+    year: 2023
+    doi: "10.1093/genetics/iyad185"

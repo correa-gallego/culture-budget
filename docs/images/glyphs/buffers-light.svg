@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<path d="M7 32H57" fill="none" stroke="#1b4b9c" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7 52L7.44 51.09L7.82 50.18L8.17 49.27L8.51 48.36L8.85 47.45L9.2 46.55L9.6 45.64L10.05 44.73L10.58 43.82L11.2 42.91L11.94 42L12.83 41.09L13.89 40.18L15.15 39.27L16.63 38.36L18.34 37.45L20.31 36.55L22.51 35.64L24.94 34.73L27.55 33.82L30.3 32.91L33.11 32L35.91 31.09L38.63 30.18L41.21 29.27L43.6 28.36L45.75 27.45L47.66 26.55L49.32 25.64L50.74 24.73L51.94 23.82L52.95 22.91L53.78 22L54.46 21.09L55.02 20.18L55.47 19.27L55.83 18.36L56.13 17.45L56.36 16.55L56.55 15.64L56.71 14.73L56.83 13.82L56.92 12.91L57 12" fill="none" stroke="#1e1e1e" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="33.11" cy="32" r="3.4" fill="#1b4b9c"/>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "//": "Emit for the browser: only src/, rooted at src/, so the output is dist/core/*.js and dist/web/*.js. The default tsconfig.json covers tests and scripts for typechecking and emits nothing.",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": false,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"]
+  },
+  "include": ["src/**/*.ts"]
+}

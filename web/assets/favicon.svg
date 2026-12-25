@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">
+<title>culture-budget</title>
+<style>.own{color:#1b4b9c}.ink{color:#1e1e1e}path{fill:currentColor;stroke:currentColor}#full{display:none}@media(min-width:24px){#small{display:none}#full{display:inline}}@media(prefers-color-scheme:dark){.own{color:#8ab0f2}.ink{color:#ececec}}</style>
+<g id="small" stroke-width="6" stroke-linejoin="round"><path class="own" d="M36.51 -29.6L-44.96 13.71A47 47 0 0 1 36.51 -29.6Z"/><path class="ink" d="M-36.51 29.6L-3.72 12.17L13.71 44.96A47 47 0 0 1 -36.51 29.6Z"/><path class="ink" d="M12.17 3.72L44.96 -13.71A47 47 0 0 1 29.6 36.51L12.17 3.72Z"/></g>
+<g id="full" stroke-width="5.5" stroke-linejoin="round"><path class="own" d="M28.19 -37.92L-47.2 2.17A47.25 47.25 0 0 1 28.19 -37.92Z"/><path class="ink" d="M-44.29 16.47L-9.11 -2.23L-3.25 8.8L-38.42 27.5A47.25 47.25 0 0 1 -44.29 16.47Z"/><path class="ink" d="M3.25 -8.8L38.42 -27.5A47.25 47.25 0 0 1 44.29 -16.47L9.11 2.23L3.25 -8.8Z"/><path class="ink" d="M-28.19 37.92L-7.3 26.81L3.5 47.12A47.25 47.25 0 0 1 -28.19 37.92Z"/><path class="ink" d="M5.06 20.24L13.95 15.51L26.5 39.12A47.25 47.25 0 0 1 17.61 43.84L5.06 20.24Z"/><path class="ink" d="M26.31 8.94L47.2 -2.17A47.25 47.25 0 0 1 37.11 29.25L26.31 8.94Z"/></g>
+</svg>

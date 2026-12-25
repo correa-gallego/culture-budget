@@ -1,0 +1,559 @@
+{
+  "$comment": [
+    "Carbon sources and media components. Everything numeric that a formula",
+    "implies (molar mass, carbon, gamma, osmolality) is DERIVED, never stored.",
+    "Stored fields are the ones chemistry cannot give you: pKa, solubility,",
+    "neat-liquid density, purity and CAS, each needing an entry in sources.",
+    "liquidDensity is present only for reagents dispensed by volume. Crystal",
+    "densities of solids are deliberately absent: a solid's density says",
+    "nothing about how to weigh it and would invite a volumetric error.",
+    "CAS numbers remain absent rather than recalled; a wrong CAS sends",
+    "someone the wrong chemical."
+  ],
+  "version": "0.1.0-draft",
+  "compounds": [
+    {
+      "id": "glucose",
+      "name": "D-Glucose (anhydrous)",
+      "nameEs": "D-Glucosa (anhidra)",
+      "formula": "C6H12O6",
+      "solubility": {
+        "gPerL": 479,
+        "celsius": 20
+      },
+      "tags": [
+        "sugar",
+        "hexose",
+        "reference"
+      ],
+      "sources": [
+        "yalkowsky-solubility"
+      ],
+      "notes": "Solubility 479 g/L at 20 C and 546 g/L at 30 C: the lower, colder figure is stored, because a medium made at room temperature and then chilled is where sugar drops out."
+    },
+    {
+      "id": "glucose-monohydrate",
+      "name": "D-Glucose monohydrate",
+      "nameEs": "D-Glucosa monohidrato",
+      "formula": "C6H12O6*H2O",
+      "tags": [
+        "sugar",
+        "hexose",
+        "hydrate"
+      ],
+      "notes": "Common on the shelf as 'dextrose'. Delivers 9.1% less carbon per gram than the anhydrous form."
+    },
+    {
+      "id": "fructose",
+      "name": "D-Fructose",
+      "nameEs": "D-Fructosa",
+      "formula": "C6H12O6",
+      "tags": [
+        "sugar",
+        "hexose"
+      ]
+    },
+    {
+      "id": "galactose",
+      "name": "D-Galactose",
+      "nameEs": "D-Galactosa",
+      "formula": "C6H12O6",
+      "tags": [
+        "sugar",
+        "hexose"
+      ]
+    },
+    {
+      "id": "mannose",
+      "name": "D-Mannose",
+      "nameEs": "D-Manosa",
+      "formula": "C6H12O6",
+      "tags": [
+        "sugar",
+        "hexose"
+      ]
+    },
+    {
+      "id": "xylose",
+      "name": "D-Xylose",
+      "nameEs": "D-Xilosa",
+      "formula": "C5H10O5",
+      "tags": [
+        "sugar",
+        "pentose"
+      ]
+    },
+    {
+      "id": "arabinose",
+      "name": "L-Arabinose",
+      "nameEs": "L-Arabinosa",
+      "formula": "C5H10O5",
+      "tags": [
+        "sugar",
+        "pentose"
+      ]
+    },
+    {
+      "id": "sucrose",
+      "name": "Sucrose",
+      "nameEs": "Sacarosa",
+      "formula": "C12H22O11",
+      "solubility": {
+        "gPerL": 2100,
+        "celsius": 25
+      },
+      "tags": [
+        "sugar",
+        "disaccharide"
+      ],
+      "sources": [
+        "yalkowsky-solubility"
+      ]
+    },
+    {
+      "id": "maltose",
+      "name": "Maltose (anhydrous)",
+      "nameEs": "Maltosa (anhidra)",
+      "formula": "C12H22O11",
+      "tags": [
+        "sugar",
+        "disaccharide"
+      ]
+    },
+    {
+      "id": "maltose-monohydrate",
+      "name": "Maltose monohydrate",
+      "nameEs": "Maltosa monohidrato",
+      "formula": "C12H22O11*H2O",
+      "tags": [
+        "sugar",
+        "disaccharide",
+        "hydrate"
+      ]
+    },
+    {
+      "id": "lactose-monohydrate",
+      "name": "Lactose monohydrate",
+      "nameEs": "Lactosa monohidrato",
+      "formula": "C12H22O11*H2O",
+      "tags": [
+        "sugar",
+        "disaccharide",
+        "hydrate"
+      ]
+    },
+    {
+      "id": "cellobiose",
+      "name": "D-Cellobiose",
+      "nameEs": "D-Celobiosa",
+      "formula": "C12H22O11",
+      "tags": [
+        "sugar",
+        "disaccharide"
+      ]
+    },
+    {
+      "id": "trehalose-dihydrate",
+      "name": "D-Trehalose dihydrate",
+      "nameEs": "D-Trehalosa dihidrato",
+      "formula": "C12H22O11*2H2O",
+      "tags": [
+        "sugar",
+        "disaccharide",
+        "hydrate"
+      ],
+      "notes": "10.5% more mass than the anhydrous disaccharide for the same carbon."
+    },
+    {
+      "id": "raffinose-pentahydrate",
+      "name": "D-Raffinose pentahydrate",
+      "nameEs": "D-Rafinosa pentahidrato",
+      "formula": "C18H32O16*5H2O",
+      "tags": [
+        "sugar",
+        "trisaccharide",
+        "hydrate"
+      ]
+    },
+    {
+      "id": "glycerol",
+      "name": "Glycerol",
+      "nameEs": "Glicerol",
+      "formula": "C3H8O3",
+      "liquidDensity": {
+        "gPerMl": 1.2613,
+        "celsius": 20
+      },
+      "tags": [
+        "polyol",
+        "non-fermentable-yeast"
+      ],
+      "sources": [
+        "crc-handbook-density"
+      ],
+      "notes": "Supplied as a liquid; a volumetric recipe needs its density, which is not recorded here. Neat glycerol is viscous; 20 C density. Pipette slowly and verify by mass for accurate work."
+    },
+    {
+      "id": "mannitol",
+      "name": "D-Mannitol",
+      "nameEs": "D-Manitol",
+      "formula": "C6H14O6",
+      "tags": [
+        "polyol"
+      ]
+    },
+    {
+      "id": "sorbitol",
+      "name": "D-Sorbitol",
+      "nameEs": "D-Sorbitol",
+      "formula": "C6H14O6",
+      "tags": [
+        "polyol",
+        "osmotic-balancer"
+      ],
+      "notes": "Often used to balance osmolality across treatments. Note that many yeasts metabolize it, so it is not an inert balancer for every organism."
+    },
+    {
+      "id": "ethanol",
+      "name": "Ethanol",
+      "nameEs": "Etanol",
+      "formula": "C2H6O",
+      "liquidDensity": {
+        "gPerMl": 0.7893,
+        "celsius": 20
+      },
+      "tags": [
+        "alcohol",
+        "non-fermentable-yeast"
+      ],
+      "sources": [
+        "crc-handbook-density"
+      ],
+      "notes": "Volatile: it is lost during autoclaving and during long incubations in shaken flasks. Add after sterilization. Volatile. Add after autoclaving and after the medium has cooled, or it evaporates."
+    },
+    {
+      "id": "acetic-acid",
+      "name": "Acetic acid",
+      "nameEs": "Ácido acético",
+      "formula": "C2H4O2",
+      "liquidDensity": {
+        "gPerMl": 1.0446,
+        "celsius": 25
+      },
+      "pKa": [
+        4.76
+      ],
+      "tags": [
+        "organic-acid"
+      ],
+      "sources": [
+        "crc-handbook-density",
+        "pka-aggregated"
+      ],
+      "notes": "Glacial acetic acid. Corrosive; the density is for the neat acid, not for a diluted stock."
+    },
+    {
+      "id": "sodium-acetate",
+      "name": "Sodium acetate (anhydrous)",
+      "nameEs": "Acetato de sodio (anhidro)",
+      "formula": "C2H3NaO2",
+      "pKa": [
+        4.76
+      ],
+      "tags": [
+        "organic-acid",
+        "salt"
+      ],
+      "sources": [
+        "pka-aggregated"
+      ],
+      "conjugateAcid": "acetic-acid"
+    },
+    {
+      "id": "sodium-acetate-trihydrate",
+      "name": "Sodium acetate trihydrate",
+      "nameEs": "Acetato de sodio trihidrato",
+      "formula": "C2H3NaO2*3H2O",
+      "pKa": [
+        4.76
+      ],
+      "tags": [
+        "organic-acid",
+        "salt",
+        "hydrate"
+      ],
+      "sources": [
+        "pka-aggregated"
+      ],
+      "notes": "The worked example for this whole project: 2.27 times the mass of acetic acid for the same carbon, and weighing 10 g/L of it against 10 g/L of glucose delivers only 44% of the carbon.",
+      "conjugateAcid": "acetic-acid"
+    },
+    {
+      "id": "succinic-acid",
+      "name": "Succinic acid",
+      "nameEs": "Ácido succínico",
+      "formula": "C4H6O4",
+      "pKa": [
+        4.21,
+        5.64
+      ],
+      "tags": [
+        "organic-acid",
+        "tca"
+      ],
+      "sources": [
+        "pka-aggregated"
+      ]
+    },
+    {
+      "id": "disodium-succinate-hexahydrate",
+      "name": "Disodium succinate hexahydrate",
+      "nameEs": "Succinato disódico hexahidrato",
+      "formula": "C4H4Na2O4*6H2O",
+      "pKa": [
+        4.21,
+        5.64
+      ],
+      "tags": [
+        "organic-acid",
+        "salt",
+        "hydrate",
+        "tca"
+      ],
+      "sources": [
+        "pka-aggregated"
+      ],
+      "notes": "Two sodium ions and six waters: 2.29 times the mass of the free acid for the same carbon.",
+      "conjugateAcid": "succinic-acid"
+    },
+    {
+      "id": "citric-acid",
+      "name": "Citric acid (anhydrous)",
+      "nameEs": "Ácido cítrico (anhidro)",
+      "formula": "C6H8O7",
+      "pKa": [
+        3.13,
+        4.76,
+        6.4
+      ],
+      "tags": [
+        "organic-acid",
+        "tca",
+        "chelator"
+      ],
+      "sources": [
+        "pka-aggregated"
+      ],
+      "notes": "Chelates divalent metals, so it can reduce the availability of trace elements independently of its role as a carbon source. pKa1 is stored as 3.13, the value in the biochemical citrate buffer tables; Serjeant and Dempsey give 2.79 at zero ionic strength. The gap is a real ionic-strength effect and both values are in circulation. See data/sources.json pka-aggregated."
+    },
+    {
+      "id": "trisodium-citrate-dihydrate",
+      "name": "Trisodium citrate dihydrate",
+      "nameEs": "Citrato trisódico dihidrato",
+      "formula": "C6H5Na3O7*2H2O",
+      "pKa": [
+        3.13,
+        4.76,
+        6.4
+      ],
+      "tags": [
+        "organic-acid",
+        "salt",
+        "hydrate",
+        "chelator"
+      ],
+      "sources": [
+        "pka-aggregated"
+      ],
+      "notes": "pKa1 is stored as 3.13, the value in the biochemical citrate buffer tables; Serjeant and Dempsey give 2.79 at zero ionic strength. The gap is a real ionic-strength effect and both values are in circulation. See data/sources.json pka-aggregated.",
+      "conjugateAcid": "citric-acid"
+    },
+    {
+      "id": "malic-acid",
+      "name": "DL-Malic acid",
+      "nameEs": "Ácido DL-málico",
+      "formula": "C4H6O5",
+      "pKa": [
+        3.51,
+        5.03
+      ],
+      "tags": [
+        "organic-acid",
+        "tca"
+      ],
+      "sources": [
+        "pka-aggregated"
+      ]
+    },
+    {
+      "id": "disodium-malate",
+      "name": "Sodium DL-malate (disodium)",
+      "nameEs": "DL-malato disódico",
+      "formula": "C4H4Na2O5",
+      "pKa": [
+        3.51,
+        5.03
+      ],
+      "tags": [
+        "organic-acid",
+        "salt",
+        "tca"
+      ],
+      "sources": [
+        "pka-aggregated"
+      ],
+      "notes": "The compound used in the external worked example that validates the carbon-equalization path end to end: 0.742 g/L matches 0.5 g/L of glucose on carbon. Its computed molar mass of 178.05 g/mol agrees with the published figure.",
+      "conjugateAcid": "malic-acid"
+    },
+    {
+      "id": "sodium-pyruvate",
+      "name": "Sodium pyruvate",
+      "nameEs": "Piruvato de sodio",
+      "formula": "C3H3NaO3",
+      "pKa": [
+        2.45
+      ],
+      "tags": [
+        "organic-acid",
+        "salt"
+      ],
+      "sources": [
+        "pka-aggregated"
+      ]
+    },
+    {
+      "id": "sodium-lactate",
+      "name": "Sodium L-lactate",
+      "nameEs": "L-lactato de sodio",
+      "formula": "C3H5NaO3",
+      "pKa": [
+        3.86
+      ],
+      "tags": [
+        "organic-acid",
+        "salt"
+      ],
+      "sources": [
+        "pka-aggregated"
+      ]
+    },
+    {
+      "id": "urea",
+      "name": "Urea",
+      "nameEs": "Urea",
+      "formula": "CH4N2O",
+      "ions": [],
+      "tags": [
+        "nitrogen-source"
+      ],
+      "notes": "Its single carbon is already fully oxidized, so its degree of reduction is zero: it supplies carbon atoms but no reducing power. Treat it as a nitrogen source, not a carbon source. Declared as releasing no ions: urea is a neutral molecule and does not contribute to ionic strength, though it is hydrolysed to ammonia and CO2 by urease-positive organisms, which does."
+    },
+    {
+      "id": "ammonium-sulfate",
+      "name": "Ammonium sulfate",
+      "nameEs": "Sulfato de amonio",
+      "formula": "(NH4)2SO4",
+      "ions": [
+        {
+          "name": "NH4+",
+          "charge": 1,
+          "count": 2
+        },
+        {
+          "name": "SO4(2-)",
+          "charge": -2,
+          "count": 1
+        }
+      ],
+      "tags": [
+        "nitrogen-source",
+        "sulfur-source"
+      ]
+    },
+    {
+      "id": "ammonium-chloride",
+      "name": "Ammonium chloride",
+      "nameEs": "Cloruro de amonio",
+      "formula": "NH4Cl",
+      "ions": [
+        {
+          "name": "NH4+",
+          "charge": 1,
+          "count": 1
+        },
+        {
+          "name": "Cl-",
+          "charge": -1,
+          "count": 1
+        }
+      ],
+      "tags": [
+        "nitrogen-source"
+      ]
+    },
+    {
+      "id": "monosodium-glutamate-monohydrate",
+      "name": "Monosodium L-glutamate monohydrate",
+      "nameEs": "L-glutamato monosódico monohidrato",
+      "formula": "C5H8NNaO4*H2O",
+      "tags": [
+        "nitrogen-source",
+        "amino-acid"
+      ],
+      "notes": "Both a carbon and a nitrogen source, so it cannot be varied independently of the C:N ratio."
+    },
+    {
+      "id": "potassium-phosphate-monobasic",
+      "name": "Potassium phosphate monobasic",
+      "nameEs": "Fosfato monopotásico",
+      "formula": "KH2PO4",
+      "tags": [
+        "phosphorus-source",
+        "buffer",
+        "potassium-source"
+      ]
+    },
+    {
+      "id": "potassium-phosphate-dibasic",
+      "name": "Potassium phosphate dibasic",
+      "nameEs": "Fosfato dipotásico",
+      "formula": "K2HPO4",
+      "tags": [
+        "phosphorus-source",
+        "buffer",
+        "potassium-source"
+      ]
+    },
+    {
+      "id": "sodium-phosphate-dibasic",
+      "name": "Sodium phosphate dibasic",
+      "nameEs": "Fosfato disódico",
+      "formula": "Na2HPO4",
+      "tags": [
+        "phosphorus-source",
+        "buffer"
+      ]
+    },
+    {
+      "id": "magnesium-sulfate-heptahydrate",
+      "name": "Magnesium sulfate heptahydrate",
+      "nameEs": "Sulfato de magnesio heptahidrato",
+      "formula": "MgSO4*7H2O",
+      "tags": [
+        "magnesium-source",
+        "sulfur-source",
+        "hydrate"
+      ]
+    },
+    {
+      "id": "sodium-chloride",
+      "name": "Sodium chloride",
+      "nameEs": "Cloruro de sodio",
+      "formula": "NaCl",
+      "tags": [
+        "salt",
+        "osmotic-balancer"
+      ]
+    }
+  ]
+}

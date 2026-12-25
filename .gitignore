@@ -1,0 +1,16 @@
+node_modules/
+*.log
+npm-debug.log*
+.DS_Store
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.*
+__pycache__/
+.venv/
+
+# Editor and agent configuration, which is this machine's and not the project's.
+.claude/
+.vscode/
+.idea/
