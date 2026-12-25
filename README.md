@@ -1,4 +1,7 @@
-<!-- The images are drawn by the scripts in figures/. Regenerate them with `npm run figures`. -->
+<!-- The images are drawn by the scripts in figures/. Regenerate them with `npm run figures`.
+     The one exception is docs/images/equal-carbon.png, which is a screenshot of the running page
+     and so cannot be regenerated. It goes stale silently: the first one still showed eight
+     calculators after the site had ten. Retake it whenever the page or the topbar changes. -->
 
 <p align="center">
   <br>
