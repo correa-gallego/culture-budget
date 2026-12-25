@@ -9,7 +9,7 @@ authors:
     family-names: "Correa-Gallego"
     orcid: "https://orcid.org/0009-0007-8703-3188"
 repository-code: "https://github.com/correa-gallego/culture-budget"
-url: "https://github.com/correa-gallego/culture-budget"
+url: "https://correa-gallego.github.io/culture-budget/"
 abstract: >-
   Calculators for designing microbial growth experiments. Randomized plate
   layouts and the replicate count a comparison needs from the exact
