@@ -16,7 +16,7 @@ import type { SourceRecord } from '../core/provenance.ts';
  * SHA-256 of the source JSON files, first 16 hex digits. Recorded in every
  * exported recipe so a result can be tied to the data that produced it.
  */
-export const DATA_HASH = "eed3f78357d0a820";
+export const DATA_HASH = "7a6960a71c873433";
 
 export const COMPOUNDS: readonly CompoundSpec[] = [
   {
@@ -737,7 +737,7 @@ export const SOURCES: readonly SourceRecord[] = [
     id: "hecht-2018-mieo",
     status: "verified",
     verifiedBy: "source",
-    citation: "Hecht A, Filliben J, Munro SA, Salit M. A minimum information standard for reproducing bench-scale bacterial cell growth and productivity. Communications Biology 1:231, 2018.",
+    citation: "Hecht A, Filliben J, Munro SA, Salit M. A minimum information standard for reproducing bench-scale bacterial cell growth and productivity. Communications Biology 1:219, 2018.",
     doi: "10.1038/s42003-018-0220-6",
     url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6283831/",
     covers: ["src/core/reporting.ts MIEO categories"],

@@ -72,7 +72,7 @@ culture-budget computes those consequences before the medium is made.
   </tr>
   <tr>
     <td width="88" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/glyphs/buffers-dark.svg"><img src="docs/images/glyphs/buffers-light.svg" alt="" width="56"></picture></td>
-    <td><b>Buffers</b><br>Buffer capacity across the pH range, and what to weigh of the acid and of its salt by a proton balance that holds for a polyprotic buffer as well as a monoprotic one. The pKa is corrected to the apparent value at your medium's ionic strength, because the tabulated constant is defined at zero ionic strength and the third dissociation of citrate moves by more than half a pH unit. That correction is not new: <a href="https://phbuffers.org">phbuffers.org</a>, free since 1996, makes the Debye-H&uuml;ckel correction and a temperature correction too, and is the better tool for a buffer on its own. What is different here is that the proton balance holds for a polyprotic buffer rather than treating each dissociation as its own monoprotic one, and that the buffer is costed as a medium component: the carbon, the ionic strength and the osmolality it adds to the culture.</td>
+    <td><b>Buffers</b><br>Buffer capacity across the pH range, and what to weigh of the acid and of its salt by a proton balance that holds for a polyprotic buffer as well as a monoprotic one. The pKa is corrected to the apparent value at your medium's ionic strength, because the tabulated constant is defined at zero ionic strength and the third dissociation of citrate moves by more than half a pH unit. Neither that correction nor the polyprotic treatment is new. <a href="https://phbuffers.org">phbuffers.org</a>, free and dated <i>est. 1996</i>, makes the Debye-H&uuml;ckel correction and a temperature correction this project does not attempt, and is the better tool for a buffer on its own; <a href="https://www.iq.usp.br/gutz/Curtipot_.html">CurTiPot</a>, a free workbook, solves the full polyprotic equilibrium by the same Davies equation used here and reports buffer capacity with it. What is different here is only that the buffer is costed as a medium component: the carbon, the ionic strength and the osmolality it adds to the culture. See <a href="docs/landscape.md">docs/landscape.md</a>, where that claim was narrowed twice on 28 December 2026.</td>
   </tr>
   <tr>
     <td width="88" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/glyphs/stocks-dark.svg"><img src="docs/images/glyphs/stocks-light.svg" alt="" width="56"></picture></td>
@@ -133,7 +133,7 @@ The site opens at `localhost:8713`, recompiles on every save and reloads any ope
 | :--- | :--- |
 | `npm run dev` | Builds, watches, serves and reloads |
 | `npm run build` | Compiles the site into `dist/` |
-| `npm test` | Runs the 437 tests |
+| `npm test` | Runs the test suite |
 | `npm run typecheck` | Checks the types |
 | `npm run audit-data` | Reports where every stored number comes from, and fails on a gap |
 | `npm run figures` | Redraws the logo, the mark, the glyphs and the figure above |
@@ -173,7 +173,7 @@ and everything a formula does not determine is reported as missing rather
 than guessed. It is the only page that talks to the internet, and it says so
 where you can see it. PubChem writes a hydrate with its water condensed, so
 its formula is never adopted: the hydrated mass is the same either way and
-the anhydrous one is 14% out, which is the error that reaches the balance.
+the anhydrous one is 66% out, which is the error that reaches the balance.
 
 **The loop closes on the design page.** Paste the plate reader file back
 into it and the file is joined to the map that made the plate. Nothing
@@ -221,14 +221,17 @@ compounds carries a claim without a source. One further entry is this project's 
 rather than a figure taken from anywhere, and the audit counts it apart from the gaps instead of
 among them, because calling a choice a choice is a truer claim than calling it unverified. The pages
 show the status beside the number, and a convention reads **Chosen here**.
-[`docs/reading-list.md`](docs/reading-list.md) is what was left to read. It is empty, and kept
-because a reading list that ends empty is the only evidence it was worked through.
+[`docs/reading-list.md`](docs/reading-list.md) is what was left to read. It ended empty on
+25 December 2026 and is kept because a reading list that ends empty is the only evidence it was
+worked through. It has one item again: an audit on 28 December found that this project had claimed a
+gap in the buffer landscape twice over that was not there, and a published survey of twenty-one free
+buffer calculators is the right way to settle what they do.
 
 A source counts as verified by one of three routes, and its record says which.
 
 | Route | Sources | What it means |
 | :--- | :---: | :--- |
-| Reading | 10 | Someone opened the cited document and checked the figure against it |
+| Reading | 23 | Someone opened the cited document and checked the figure against it |
 | Rederivation | 3 | A test reproduces the result from first principles, from a stated convention or by an independent route |
 | External example | 4 | The code reproduces figures computed elsewhere, such as the standard three-tube MPN table |
 
@@ -265,7 +268,7 @@ culture-budget/
 │   └── roadmap.md     what is done and what is open
 ├── figures/           Python scripts that draw the logo, the mark, the glyphs and the README figure
 ├── scripts/           data compilation, site build, development server, audit
-└── test/              437 tests
+└── test/              the test suite
 ```
 
 | To read about | Go to |

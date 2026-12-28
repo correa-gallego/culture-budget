@@ -165,8 +165,12 @@ claim has been narrowed.
 **pwr4exp** (CRAN) does power for linear mixed models, F-tests and
 contrasts, with Satterthwaite degrees of freedom, and includes layout
 generators. **dae** does randomized layouts for many classical designs
-and carries a power function. **RMeDPower2** does simulation-based power
-for plate assays with hierarchical structure.
+and carries a power function; its `detect.diff` answers the same question
+as this project's `detectableEffect`, but asks for sigma in absolute units
+and for the degrees of freedom of the F test. **RMeDPower2** does
+simulation-based power, via `simr`, for repeated-measures experiments
+with hierarchical or crossed designs; its own description does not
+mention plate assays, and an earlier version of this line said it did.
 
 These are more capable than what is here, and anyone running a mixed
 model should use them. What they ask of the user is a model. What this
@@ -174,19 +178,27 @@ project asks is a percentage and a coefficient of variation, and what it
 answers is the question a bench scientist actually has before there is any
 data to model. Both are worth having; they are not the same tool.
 
-### Buffers: the gap that is still open
+### Buffers: a narrower gap than was claimed
 
-A search for an open-source buffer calculator that corrects the pKa for
-ionic strength and is meant for culture media found none.
+Re-read on 28 December 2026, and the claim narrowed twice. What was
+written here was that a search for an open-source buffer calculator
+correcting the pKa for ionic strength and meant for culture media found
+none. The second half of that sentence was carrying all the weight, and
+the first half was reading as though the correction itself were unserved.
+It is not. **The correction is well served, and the polyprotic treatment
+is served too.** What is left is narrower and is stated at the end.
 
-- **phbuffers.org**, by Prof. Robert J. Beynon, free and ad-free since
-  1996 and now past 1.3 million visits, states that it "makes
-  Debye-Huckel corrections for the effect of ionic strength on pKa" and
-  corrects for temperature as well. It is a hosted web tool of
-  unconfirmed license rather than open source. For a buffer on its own it
-  is the better tool, and it is older than this project by thirty years.
-  Its own description says it covers *monoprotic* buffers, listing
-  phosphate as three separate entries by pKa, which is where this
+- **phbuffers.org**, by Professor Robert J Beynon, free and ad-free and
+  dated *est. 1996* on its own masthead, states that it “Makes
+  Debye-Hückel corrections for the effect of ionic strength on pKa” and
+  that it “Makes corrections for the temperature at which the buffer will
+  be used”, which this project does not do at all. Its donation note
+  says “At well over 1.3 million visits”. It is a hosted web tool with no
+  license or source stated anywhere on it, so it is not open source as
+  far as can be told. For a buffer on its own it is the better tool, and
+  it is older than this project by thirty years. Its own description says
+  it “Provides a recipe for a range of monoprotic buffers”, and the
+  selector lists phosphate as three entries by pKa, which is where this
   project's polyprotic proton balance differs; and being a biochemistry
   tool rather than a media one, it does not report what the buffer adds
   to a culture.
@@ -196,35 +208,96 @@ ionic strength and is meant for culture media found none.
   no free tool makes the correction. That was false, and it was published
   for three days. The research was right and the summary of it was not,
   which is the failure mode this whole document exists to catch.
-- **Moldraw** and **ConductScience** offer the same corrections
-  commercially; Moldraw states that it uses the Davies equation.
-- **Aqion** is a water-chemistry calculator built on the solver from
-  **PhreeqC**, which is open source and far more general. It models
-  speciation in natural waters, not the preparation of a defined medium.
+- **CurTiPot** (Gutz, University of São Paulo), an Excel workbook, free,
+  and copyright 1992–2026, is the find of this pass and the reason the
+  claim narrows a second time. It computes pH “with an accurate general
+  equation (instead of the aproximate Henderson-Hasselbalch equation)
+  combined with activity coefficients estimation by the Davies
+  equation”, and it provides “buffer capacity (buffer index, buffer
+  strength), ionic strength, fractional distribution … activities and
+  apparent dissociation constants of all species at equilibrium”, for
+  “any mono or multiprotic acid or base”.
 
-Two of these independently confirm the correction this project was
-missing until a unit audit found it: a tabulated pKa is defined at zero
-ionic strength, and a medium is not there. Wikipedia's own entry on
-phosphate-buffered saline makes the same point about the pKa of 7.2 that
-everyone quotes.
+  Read that against what this project says is distinctive about its own
+  buffer page. The Davies correction: CurTiPot has it. Apparent
+  dissociation constants: it has them. Buffer capacity: it has it.
+  Treating a polyprotic acid as one equilibrium rather than as a stack of
+  monoprotic ones: it does that too, and by solving the general equation
+  rather than by a proton balance. It is freeware rather than open
+  source, it is an Excel workbook rather than a page, and it is a
+  general analytical-chemistry tool with no notion of a growth medium.
+  But the two things this project had been calling its own — the
+  correction and the polyprotic treatment — are both in a free tool that
+  predates it by thirty-four years.
+- **A published survey exists**, which is better evidence than any search
+  run here: Lucy, *J. Chem. Educ.* 100:2418–2422, 2023,
+  [doi:10.1021/acs.jchemed.2c01203](https://doi.org/10.1021/acs.jchemed.2c01203),
+  “Is Your Henderson–Hasselbalch Calculation of Buffer pH Correct?”,
+  surveys 21 free buffer calculators and apps. It has not been read here.
+  **It should be read before any further claim is made about what free
+  buffer calculators do**, and it is on
+  [`docs/reading-list.md`](reading-list.md) for that reason.
+- **ConductScience** offers a buffer calculator commercially. A claim
+  stood here that **Moldraw** does the same and “states that it uses the
+  Davies equation”. A search on 28 December 2026 surfaced no such tool
+  and no such statement, so **the Moldraw claim is withdrawn** rather
+  than left standing unverified. If it exists, it was not found.
+- **Aqion** is a water-chemistry program. Its own page says it uses the
+  numerical solver of the USGS program **PhreeqC**, which is open source
+  and far more general. Aqion itself is described there as free, not as
+  open source. It models speciation in natural waters, not the
+  preparation of a defined medium.
+
+**What is actually left of the gap.** Not the correction, and not the
+polyprotic treatment. What no tool found here does is cost the buffer as
+a *medium component* — the carbon, the ionic strength and the osmolality
+it adds to the culture, reported alongside the recipe — and that is a
+much smaller claim than the one this section used to make. It is the only
+one worth defending, and it is the one the page should make.
+
+A tabulated pKa is defined at zero ionic strength and a medium is not
+there: on that, phbuffers.org, CurTiPot and the commercial tools agree,
+and so does Wikipedia's own entry on phosphate-buffered saline about the
+pKa of 7.2 that everyone quotes. The correction this project was missing
+until a unit audit found it is not a discovery; it is standard practice
+that this project was late to.
 
 ### Thermodynamics: use eQuilibrator, do not rebuild it
 
-**eQuilibrator 3.0** ([NAR 2022](https://doi.org/10.1093/nar/gkab1106))
-is open source, has a Python API and a command-line interface, and gives
-Gibbs energies of compounds and reactions at a chosen pH **and ionic
-strength**. It covers roughly 13,500 compounds.
+**eQuilibrator** ([NAR 2022](https://doi.org/10.1093/nar/gkab1106),
+describing version 3.0; the hosted site is now at 4.0) is open source,
+has the `equilibrator-api` Python package, and gives Gibbs energies of
+compounds and reactions at a chosen pH **and ionic strength**, and now a
+chosen temperature as well.
 
-It does not do Gibbs energies of combustion, degrees of reduction, or
-growth energetics, which is the quantity this project's `thornton-rule`
-entry records as an open question. So that question stays open, and the
-answer when it is taken up is to call eQuilibrator rather than to
-reimplement thermodynamics.
+**Three claims made here before 28 December 2026 were wrong, and all
+three were wrong in the direction of making this project look less
+covered than it is.**
+
+- It was said to cover *roughly 13,500 compounds*. That figure is in
+  none of its documentation. The paper says the MetaNetX namespaces took
+  it "from ∼10 000 to ∼1 000 000 compounds"; the site's older About page
+  gives about 4500 for KEGG. Where 13,500 came from is unknown, so it is
+  withdrawn rather than adjusted.
+- It was said not to do **Gibbs energies of combustion**. It does. The
+  release notes for 3.1 read: "Combustion: the page of any compound that
+  burns links to its complete oxidation by O2, with the energy it
+  releases." This was the nearest thing in the public landscape to the
+  quantity this project spent a long time calling an open question, and
+  the map said it was absent.
+- It was said to have a **command-line interface**. Its own
+  documentation describes `equilibrator-api` as a Python package and
+  names no separate command-line tool, so that is withdrawn too.
+
+What it still does not appear to do is degrees of reduction or growth
+energetics, and nothing was found in its documentation that contradicts
+that. The standing advice is unchanged and now rests on better footing:
+call eQuilibrator rather than reimplement thermodynamics.
 
 ### The find: a published reporting standard nobody is filling in
 
 **MIEO**, the Minimum Information Standard for Engineered Organism
-Experiments (Hecht, Filliben, Munro and Salit, [Communications Biology 1:231, 2018](https://doi.org/10.1038/s42003-018-0220-6)),
+Experiments (Hecht, Filliben, Munro and Salit, [Communications Biology 1:219, 2018](https://doi.org/10.1038/s42003-018-0220-6)),
 is a modular checklist in nine categories, each marked required or
 optional, built from factorial experiments on what actually moves growth
 and productivity:
@@ -252,9 +325,13 @@ Related standards exist for neighboring fields, none of them for this one:
 
 ### What this means for what gets built next
 
-1. **A buffer calculator with the ionic-strength correction.** Confirmed
-   absent from the open-source landscape, and the correction is already
-   implemented and tested in `solution.ts`.
+1. **A buffer calculator that costs the buffer as a medium component.**
+   The ionic-strength correction was the original reason given here, and
+   that reason did not survive the 28 December 2026 re-read: it is in
+   phbuffers.org, in CurTiPot and in the commercial tools, and CurTiPot
+   has the polyprotic treatment too. The correction is implemented and
+   tested in `solution.ts` and should stay, because the figure has to be
+   right; it is just not a gap anyone was leaving.
 2. **MIEO coverage in the exports.** Each result says which categories of
    the standard it fills and which the standard still wants. That is the
    integrative thread the suite has been missing: not another calculator,
@@ -270,8 +347,27 @@ the gap was never the fitting. It was the **join**.
 
 A plate reader emits a grid of well names. Which well held which
 treatment lives in a notebook. gcplyr can merge a design table if you
-give it one, and the design table is exactly the thing nobody keeps,
-because until now nothing produced it.
+give it one.
+
+**This passage said, until 28 December 2026, that the design table was
+“exactly the thing nobody keeps, because until now nothing produced
+it”. That is false, and gcplyr itself is the counter-example.** Its
+reference index has a “Creating designs” section: `make_design()`
+(“Make design data.frame(s)”), `make_designpattern()` and
+`write_blocks()`, with a vignette on using them, and its CRAN
+description reads “importing experimental designs from files or
+generating them in R”. So the program this project proposed to hand a
+design table to can already make one. The claim was not merely
+generous-to-nobody: it was wrong about the very tool the paragraph
+names, and it survived two earlier passes of this document.
+
+What gcplyr's design functions do not do, as far as its index shows, is
+randomize a layout under a recorded seed, apply a policy to the edge
+wells, or know anything about the chemistry of the treatments. Those are
+the parts worth claiming, and they are what the next paragraphs are
+about. The join itself is still worth having, because a reader file and
+a map have to be reconciled by something; but “nothing produced it” was
+never the reason.
 
 The design page now takes the reader file back and does three things
 that no analysis package can, because each needs the map:

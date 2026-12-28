@@ -565,3 +565,63 @@ describe('a replicate count that would exhaust memory', () => {
     );
   });
 });
+
+describe('the table docs/theory/06-replicates.md prints', () => {
+  /**
+   * "The table is not stored anywhere. It is computed by the engine,"
+   * says that document, and this is what makes the sentence true. Every
+   * cell is the smallest difference detectable between two groups at 80%
+   * power and alpha 0.05, as a percentage of the control mean. All
+   * twenty were correct when audited on 28 December 2026; they are
+   * pinned so that they stay that way.
+   */
+  const REPLICATES = [3, 4, 6, 8, 12] as const;
+  const ROWS: ReadonlyArray<readonly [number, readonly number[]]> = [
+    [0.05, [15, 12, 9, 8, 6]],
+    [0.1, [31, 24, 18, 15, 12]],
+    [0.15, [46, 36, 27, 23, 18]],
+    [0.2, [61, 48, 36, 30, 24]],
+  ];
+
+  for (const [cv, expected] of ROWS) {
+    test(`a CV of ${100 * cv}% gives ${expected.join(', ')}%`, () => {
+      REPLICATES.forEach((replicates, index) => {
+        const effect =
+          100 * detectableEffect({ replicates, coefficientOfVariation: cv });
+        assert.ok(
+          Math.abs(Math.round(effect) - expected[index]) <= 0,
+          `n=${replicates}: ${effect.toFixed(1)}% rounds to ` +
+            `${Math.round(effect)}, not ${expected[index]}`,
+        );
+      });
+    });
+  }
+
+  test('triplicate at a 10% CV cannot see a 20% difference', () => {
+    const detectable = detectableEffect({
+      replicates: 3,
+      coefficientOfVariation: 0.1,
+    });
+    assert.ok(detectable > 0.2, `${detectable} should exceed 0.20`);
+    // Which is the sentence the landscape document quotes: triplicate
+    // against a 10% CV detects a 31% difference and nothing smaller.
+    assert.ok(Math.abs(100 * detectable - 31) < 0.5, `${100 * detectable}`);
+  });
+
+  test('a 10% difference at a 10% CV takes 17 replicates', () => {
+    const plan = replicatesNeeded({ effect: 0.1, coefficientOfVariation: 0.1 });
+    assert.equal(plan.replicates, 17);
+  });
+
+  test('the measured-CV sentence on the design page holds', () => {
+    // "your own plate scattered by 5.7%, against the 10% you entered, so
+    // this design needs 3 replicates rather than 6", quoted in both
+    // docs/landscape.md and docs/theory/08-reading-the-plate.md. The
+    // difference being detected is the 18% that six replicates buy at a
+    // 10% CV, which is the row above.
+    const entered = replicatesNeeded({ effect: 0.18, coefficientOfVariation: 0.1 });
+    const measured = replicatesNeeded({ effect: 0.18, coefficientOfVariation: 0.057 });
+    assert.equal(entered.replicates, 6);
+    assert.equal(measured.replicates, 3);
+  });
+});

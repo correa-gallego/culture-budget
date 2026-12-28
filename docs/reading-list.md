@@ -1,6 +1,6 @@
 # What is left to read
 
-**Nothing.**
+**One item**, added on 28 December 2026 and listed first below.
 
 This list was ten items long on 24 December 2026. Eight were obtained
 and read the same day, and reading them changed the code in four places
@@ -10,7 +10,41 @@ all and has been restated as what it is. What the reading cost and what
 it bought is at the bottom.
 
 The list is kept rather than deleted, because a reading list that ends
-empty is the only evidence that it was ever worked through.
+empty is the only evidence that it was ever worked through. It did end
+empty, for three days.
+
+---
+
+## 0. Lucy 2023, a published survey of free buffer calculators
+
+> Lucy CA. *Is Your Henderson–Hasselbalch Calculation of Buffer pH
+> Correct?* Journal of Chemical Education 100:2418–2422, 2023.
+> [doi:10.1021/acs.jchemed.2c01203](https://doi.org/10.1021/acs.jchemed.2c01203)
+
+**To cover** what free buffer calculators actually do about ionic
+strength. It surveys 21 of them, which is more than any search run here
+has examined, and it is cited by CurTiPot as having encouraged
+CurTiPot's use over the others for rigorous pH calculation.
+
+**Why it is open.** The audit of 28 December 2026 found that this
+project had twice claimed a gap in the buffer landscape that was not
+there: first that no free tool makes the ionic-strength correction, then
+that none handles a polyprotic buffer as one equilibrium. Both were
+false, and both were found by looking at two tools. A published survey
+of twenty-one is the right instrument for that question and nobody here
+has opened it.
+
+**What would change.** If the survey finds, as seems likely, that
+several free calculators do the correction properly, then nothing in the
+code moves and the remaining claim in
+[`docs/landscape.md`](landscape.md) — that what is unserved is costing
+the buffer as a *medium* component — either survives or narrows again.
+The bibliographic details above were confirmed against Crossref; the
+paper itself has not been read.
+
+**Until it is read**, no claim about what free buffer calculators do or
+do not do should be made here beyond the two tools whose own
+documentation has been checked.
 
 ---
 
@@ -149,4 +183,6 @@ for convenience rather than as a law, which the project now says too.
 *Last reconciled 25 December 2026 against `data/sources.json`: 30 of 31
 checkable sources verified, plus one entry that is this project's own
 convention and that no reading would settle. Regenerate the counts with
-`npm run audit-data`.*
+`npm run audit-data`. Item 0 was added on 28 December 2026 and is about
+a claim in the prose rather than a stored constant, so it changes no
+count.*

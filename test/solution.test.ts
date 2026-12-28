@@ -10,6 +10,7 @@ import {
   protonationFractions,
   ionicStrength,
   ionicStrengthFactor,
+  meanProtonsBound,
   osmolality,
   type SolutionComponent,
 } from '../src/core/solution.ts';
@@ -639,5 +640,119 @@ describe('where the Davies equation stops meaning anything', () => {
       ionicStrengthMolPerL: 0.15,
     });
     assert.ok(!ordinary.warnings.some((w) => w.includes('above the range')));
+  });
+});
+
+describe('the figures docs/theory/07-buffers.md quotes', () => {
+  /**
+   * Three of these were wrong when the document was audited on 28
+   * December 2026, and all three were wrong quietly: the arithmetic in
+   * the code was right throughout and only the prose had drifted. The
+   * ionic strength of a citrate buffer was given as 0.27 mol/L against
+   * the engine's 0.22, its ratio to acetate as six against about four
+   * and a half, and the cost of adding the two compounds separately as
+   * 8% against 11%. Pinning them makes the next drift fail.
+   */
+  const citric = () => compound('citric-acid');
+  const citrateSalt = () => compound('trisodium-citrate-dihydrate');
+
+  test('the Davies factor at I = 0.1 is 0.107', () => {
+    const factor = -Math.log10(activityCoefficient(1, 0.1).coefficient);
+    assert.ok(Math.abs(factor - 0.107) < 0.0005, `${factor}`);
+  });
+
+  test('the apparent pKa table is the one the engine produces', () => {
+    // Buffer, dissociation, tabulated pKa, apparent, and the factor the
+    // base-to-acid ratio moves by.
+    const rows = [
+      [1, 4.76, 4.65, 1.28],
+      [2, 5.64, 5.32, 2.1],
+      [3, 6.4, 5.86, 3.4],
+    ] as const;
+    for (const [dissociation, tabulated, apparent, moves] of rows) {
+      const got = apparentPKa(tabulated, dissociation, 0.1, 0);
+      assert.ok(
+        Math.abs(got - apparent) < 0.005,
+        `dissociation ${dissociation}: ${got} not ${apparent}`,
+      );
+      const ratio = 10 ** (tabulated - got);
+      assert.ok(
+        Math.abs(ratio - moves) < 0.05,
+        `dissociation ${dissociation}: ratio moves ${ratio}, not ${moves}`,
+      );
+    }
+  });
+
+  test('citric acid is half dissociated at its middle pKa to four figures', () => {
+    const pKa = citric().spec.pKa!;
+    const nu = meanProtonsBound(pKa, pKa[1]);
+    assert.ok(Math.abs(nu - 1.5004) < 0.0001, `${nu}`);
+    // And the reason, which the document had wrong until 26 December
+    // 2026: the half is exact only when pK2 is the midpoint of the other
+    // two, and citric acid very nearly satisfies that.
+    const midpoint = (pKa[0] + pKa[2]) / 2;
+    assert.ok(Math.abs(midpoint - 4.765) < 0.0005, `midpoint ${midpoint}`);
+    assert.ok(Math.abs(nu - 1.5) > 0, 'not exactly a half');
+    assert.ok(Math.abs(nu - 1.5) < 0.0005, 'but within 0.0005 of one');
+  });
+
+  test('a 50 mmol/L citrate buffer carries 300 mmol C/L', () => {
+    assert.equal(50 * citric().carbons, 300);
+  });
+
+  test('its ionic strength at pH 6.4 is 0.22 mol/L, not 0.27', () => {
+    const recipe = bufferRecipe(citric(), 6.4, 50);
+    const strength = bufferIonicStrength({
+      salt: citrateSalt(),
+      saltMmolPerL: recipe.saltMmolPerL,
+      totalMmolPerL: 50,
+      pH: 6.4,
+      pKa: recipe.pKaUsed,
+    });
+    assert.ok(Math.abs(strength - 0.22) < 0.005, `${strength}`);
+    // Above what the same document calls a typical defined medium, which
+    // is the point the page makes when it happens.
+    assert.ok(strength > 0.2, 'more than a typical medium carries in total');
+  });
+
+  test('which is about four and a half times acetate at the same pH', () => {
+    const atPh = (acid: ReturnType<typeof compound>, salt: ReturnType<typeof compound>) => {
+      const recipe = bufferRecipe(acid, 6.4, 50);
+      return bufferIonicStrength({
+        salt,
+        saltMmolPerL: recipe.saltMmolPerL,
+        totalMmolPerL: 50,
+        pH: 6.4,
+        pKa: recipe.pKaUsed,
+      });
+    };
+    const ratio =
+      atPh(citric(), citrateSalt()) /
+      atPh(compound('acetic-acid'), compound('sodium-acetate'));
+    assert.ok(Math.abs(ratio - 4.6) < 0.2, `${ratio}, not about four and a half`);
+    // The figure the document used to give, six, is the ratio of the
+    // fully ionized forms, which is a different quantity.
+    const fullyIonized =
+      ionicStrength([{ compound: citrateSalt(), mmolPerL: 50 }]).molPerL /
+      ionicStrength([{ compound: compound('sodium-acetate'), mmolPerL: 50 }]).molPerL;
+    assert.ok(Math.abs(fullyIonized - 6) < 0.05, `fully ionized ${fullyIonized}`);
+  });
+
+  test('adding the salt and the acid separately comes out 11% high', () => {
+    const recipe = bufferRecipe(citric(), 6.4, 50);
+    const pooled = bufferIonicStrength({
+      salt: citrateSalt(),
+      saltMmolPerL: recipe.saltMmolPerL,
+      totalMmolPerL: 50,
+      pH: 6.4,
+      pKa: recipe.pKaUsed,
+    });
+    const separately = ionicStrength([
+      { compound: citrateSalt(), mmolPerL: recipe.saltMmolPerL },
+      { compound: citric(), mmolPerL: recipe.acidMmolPerL },
+    ]).molPerL;
+    const excess = 100 * (separately / pooled - 1);
+    assert.ok(Math.abs(excess - 11) < 1, `${excess}% high, not 11%`);
+    assert.ok(excess > 0, 'and always in the same direction');
   });
 });

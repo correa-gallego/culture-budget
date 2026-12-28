@@ -193,3 +193,64 @@ describe('two results that are not actually in conflict', () => {
     }
   });
 });
+
+describe('the counts the README and the pages state about MIEO', () => {
+  /**
+   * Three sentences depend on these, and all three were correct when
+   * audited on 28 December 2026 against the paper itself (Hecht et al.,
+   * Communications Biology 1:219, 2018). The citation in that audit was
+   * the thing that was wrong: it read 1:231 in three files.
+   */
+  test('the standard has nine categories', () => {
+    assert.equal(MIEO_ORDER.length, 9);
+  });
+
+  test('no single calculator fills more than two of them', () => {
+    for (const document of everyDocument()) {
+      const checklist = document.sections.find(
+        (section) => section.kind === 'table' && section.heading === 'Reporting checklist',
+      );
+      if (checklist === undefined || checklist.kind !== 'table') continue;
+      const filled = checklist.rows.filter((row) => {
+        const cell = row[2];
+        return cell.kind === 'text' && cell.value !== 'nothing here';
+      });
+      assert.ok(
+        filled.length <= 2,
+        `${document.kind} fills ${filled.length}: ${filled
+          .map((row) => (row[0].kind === 'text' ? row[0].value : '?'))
+          .join(', ')}`,
+      );
+    }
+  });
+
+  /**
+   * The README says of the record glyph that it shows "the nine
+   * categories to report, of which three results fill five". The three
+   * are named in figures/glyphs.py, which raises if the categories of
+   * the standard change; this checks the five.
+   */
+  test('three results between them fill five', () => {
+    const wanted = new Map([
+      ['equal-carbon-media', ['Media components', 'Media properties']],
+      ['experimental-design', ['Media components', 'Container geometry']],
+      ['serial-transfer', ['Time', 'Inoculum']],
+    ]);
+    const union = new Set<string>();
+    for (const document of everyDocument()) {
+      const expected = wanted.get(document.kind);
+      if (expected === undefined) continue;
+      const checklist = document.sections.find(
+        (section) => section.kind === 'table' && section.heading === 'Reporting checklist',
+      );
+      assert.ok(checklist !== undefined && checklist.kind === 'table');
+      const filled = checklist.rows
+        .filter((row) => row[2].kind === 'text' && row[2].value !== 'nothing here')
+        .map((row) => (row[0].kind === 'text' ? row[0].value : '?'));
+      assert.deepEqual(filled.sort(), [...expected].sort(), document.kind);
+      for (const category of filled) union.add(category);
+    }
+    assert.equal(wanted.size, 3, 'three results');
+    assert.equal(union.size, 5, `they fill ${union.size}, not five`);
+  });
+});

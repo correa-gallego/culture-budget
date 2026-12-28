@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
   dissipationPerCmolBiomass, equalise, resolveTarget
 } from '../src/core/carbon.ts';
-import { buildCompound } from '../src/core/compound.ts';
+import { anhydrousMolarMass, buildCompound } from '../src/core/compound.ts';
 import { compound } from '../src/core/library.ts';
 
 const glucose = () => compound('glucose');
@@ -408,5 +408,138 @@ describe('what a carbon source costs to grow on', () => {
   test('refuses an inorganic carbon source', () => {
     assert.throws(() => dissipationPerCmolBiomass(0, 0), RangeError);
     assert.throws(() => dissipationPerCmolBiomass(6, Number.NaN), RangeError);
+  });
+});
+
+describe('the figures the README and docs/theory/01 quote', () => {
+  /**
+   * The README's lead figure and the hydrate table in
+   * 01-carbon-equivalence.md are both quoted in prose, and the README's
+   * screenshot had already gone stale once by two whole calculators.
+   * These pin the numbers the sentences rest on.
+   *
+   * One of them was wrong when audited on 28 December 2026: the README
+   * said the anhydrous molar mass derived from PubChem's condensed
+   * formula for sodium acetate trihydrate was "14% out". It is 66% out.
+   * 14% is trisodium citrate dihydrate, a different compound from the
+   * one the sentence is about.
+   */
+  const SOURCES = [
+    'glucose',
+    'glycerol',
+    'ethanol',
+    'acetic-acid',
+    'sodium-acetate',
+    'sodium-acetate-trihydrate',
+  ] as const;
+
+  /** mmol C/L delivered by 10 g/L of a compound. */
+  const carbonAt10 = (id: string) => {
+    const c = compound(id);
+    return (10 * 1000 * c.carbons) / c.molarMass;
+  };
+
+  test('10 g/L of glucose is 333 mmol C/L and 4.00 g C/L', () => {
+    const recipe = equalise(glucose(), { gPerL: 10 }, [], 'carbon');
+    assert.ok(Math.abs(recipe.reference.mmolCarbonPerL - 333) < 0.5);
+    const gramsCarbon = (recipe.reference.mmolCarbonPerL * 12.011) / 1000;
+    assert.ok(Math.abs(gramsCarbon - 4.0) < 0.01, `${gramsCarbon}`);
+  });
+
+  test('carbon at the same mass runs from 44% to 130% of glucose', () => {
+    const reference = carbonAt10('glucose');
+    const shares = SOURCES.map((id) => (100 * carbonAt10(id)) / reference);
+    assert.ok(Math.abs(Math.min(...shares) - 44) < 0.5, `low ${Math.min(...shares)}`);
+    assert.ok(Math.abs(Math.max(...shares) - 130) < 0.5, `high ${Math.max(...shares)}`);
+    // And the 44% is sodium acetate trihydrate, which is the compound the
+    // README names: penalised twice, by three waters and by a sodium.
+    const trihydrate = (100 * carbonAt10('sodium-acetate-trihydrate')) / reference;
+    assert.ok(Math.abs(trihydrate - 44) < 0.5, `${trihydrate}`);
+  });
+
+  test('the mass that matches it runs from 7.67 to 22.66 g/L', () => {
+    const masses = SOURCES.map((id) => {
+      const c = compound(id);
+      return (carbonAt10('glucose') / 1000 / c.carbons) * c.molarMass;
+    });
+    assert.ok(Math.abs(Math.min(...masses) - 7.67) < 0.01, `low ${Math.min(...masses)}`);
+    assert.ok(Math.abs(Math.max(...masses) - 22.66) < 0.01, `high ${Math.max(...masses)}`);
+  });
+
+  test('electrons then run from 100% to 150%', () => {
+    const recipe = equalise(
+      glucose(),
+      { gPerL: 10 },
+      SOURCES.slice(1).map((id) => compound(id)),
+      'carbon',
+    );
+    const shares = [recipe.reference, ...recipe.portions].map(
+      (portion) => (100 * portion.mmolElectronsPerL!) / recipe.reference.mmolElectronsPerL!,
+    );
+    assert.ok(Math.abs(Math.min(...shares) - 100) < 0.5, `low ${Math.min(...shares)}`);
+    assert.ok(Math.abs(Math.max(...shares) - 150) < 0.5, `high ${Math.max(...shares)}`);
+  });
+
+  test('22.66 g/L of the trihydrate brings 166 mmol/L of sodium', () => {
+    const recipe = equalise(
+      glucose(),
+      { gPerL: 10 },
+      [compound('sodium-acetate-trihydrate')],
+      'carbon',
+    );
+    const portion = recipe.portions[0];
+    assert.ok(Math.abs(portion.gPerL - 22.66) < 0.01, `${portion.gPerL}`);
+    assert.ok(Math.abs(portion.alkaliMmolPerL - 166) < 1, `${portion.alkaliMmolPerL}`);
+    // And six times the osmolality of the glucose treatment.
+    const ratio = portion.mOsmPerL / recipe.reference.mOsmPerL;
+    assert.ok(Math.abs(ratio - 6) < 0.1, `osmolality ratio ${ratio}`);
+    assert.ok(Math.abs(recipe.reference.mOsmPerL - 55.5) < 0.1, 'glucose 55.5 mOsm/L');
+    assert.ok(Math.abs(portion.mOsmPerL - 333) < 1, 'trihydrate 333 mOsm/L');
+  });
+
+  test('the hydrate table is the mass penalty the engine computes', () => {
+    const expected: ReadonlyArray<readonly [string, number]> = [
+      ['magnesium-sulfate-heptahydrate', 2.048],
+      ['disodium-succinate-hexahydrate', 1.667],
+      ['sodium-acetate-trihydrate', 1.659],
+      ['raffinose-pentahydrate', 1.179],
+      ['trisodium-citrate-dihydrate', 1.14],
+      ['trehalose-dihydrate', 1.105],
+      ['glucose-monohydrate', 1.1],
+      ['maltose-monohydrate', 1.053],
+      ['lactose-monohydrate', 1.053],
+    ];
+    for (const [id, factor] of expected) {
+      const c = compound(id);
+      const got = c.molarMass / anhydrousMolarMass(c);
+      assert.ok(Math.abs(got - factor) < 0.001, `${id}: ${got} not ${factor}`);
+    }
+  });
+
+  test('PubChem s condensed formula puts the anhydrous mass 66% out', () => {
+    // PubChem returns C2H9NaO5 for sodium acetate trihydrate: the right
+    // hydrated mass, with the hydration state lost. A tool that adopted
+    // it would report that mass as the anhydrous one too.
+    const trihydrate = compound('sodium-acetate-trihydrate');
+    const condensed = trihydrate.molarMass;
+    const real = anhydrousMolarMass(trihydrate);
+    const out = 100 * (condensed / real - 1);
+    assert.ok(Math.abs(out - 66) < 1, `${out}% out, not 66%`);
+    // The 14% the README used to give belongs to a different compound.
+    const citrate = compound('trisodium-citrate-dihydrate');
+    const citrateOut = 100 * (citrate.molarMass / anhydrousMolarMass(citrate) - 1);
+    assert.ok(Math.abs(citrateOut - 14) < 0.5, `citrate ${citrateOut}%`);
+  });
+
+  test('the dissipation figures the carbon document quotes', () => {
+    const at = (id: string) => {
+      const c = compound(id);
+      return dissipationPerCmolBiomass(c.carbons, c.gamma!).kJPerCmolBiomass;
+    };
+    assert.ok(Math.abs(at('glucose') - 236) < 1, `glucose ${at('glucose')}`);
+    assert.ok(Math.abs(at('acetic-acid') - 430) < 3, `acetate ${at('acetic-acid')}`);
+    // The reading list's "about three times what glucose does" for ethanol.
+    const ratio = at('ethanol') / at('glucose');
+    assert.ok(Math.abs(ratio - 3) < 0.05, `ethanol is ${ratio} times glucose`);
   });
 });
