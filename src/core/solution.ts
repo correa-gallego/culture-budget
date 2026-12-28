@@ -724,7 +724,7 @@ export function bufferRecipe(
  * pool. The sodium is fixed by what was weighed out, and the citrate in
  * it carries a mean square charge that follows from the pH.
  *
- * The difference is not large, about eight percent for citrate at pH
+ * The difference is not large, about eleven percent for citrate at pH
  * 6.4, but it runs the same way every time and the honest number costs
  * nothing.
  */

@@ -239,3 +239,95 @@ describe('house prose rules', () => {
     );
   });
 });
+
+/**
+ * The README states counts that come from data/sources.json, and one of
+ * them was wrong: the verification-route table gave Reading as 10 when
+ * the file holds 23, so the table totalled 17 while the paragraph three
+ * lines above it said 30 were verified. A reader could have added up the
+ * column and caught it; nothing in the repository did.
+ *
+ * These read the README and the data file and compare them, which is the
+ * only kind of check that catches a count going stale.
+ */
+describe('the counts the README states about provenance', () => {
+  const readme = () => readFileSync(here('../README.md'), 'utf8');
+  const sources = (): readonly { status: string; verifiedBy?: string }[] => {
+    const parsed = JSON.parse(
+      readFileSync(here('../data/sources.json'), 'utf8'),
+    ) as { sources: { status: string; verifiedBy?: string }[] };
+    return parsed.sources;
+  };
+
+  const tally = (route: string) =>
+    sources().filter(
+      (record) => record.status === 'verified' && record.verifiedBy === route,
+    ).length;
+
+  test('the verification-route table matches data/sources.json', () => {
+    const text = readme();
+    // "| Reading | 23 | ..." and its two companions.
+    const row = (label: string) => {
+      const match = text.match(
+        new RegExp(`\\|\\s*${label}\\s*\\|\\s*(\\d+)\\s*\\|`),
+      );
+      assert.ok(match, `no table row for "${label}" in the README`);
+      return Number(match![1]);
+    };
+    assert.equal(row('Reading'), tally('source'), 'Reading');
+    assert.equal(row('Rederivation'), tally('derivation'), 'Rederivation');
+    assert.equal(row('External example'), tally('example'), 'External example');
+  });
+
+  test('the table adds up to the number of verified sources it claims', () => {
+    const text = readme();
+    const stated = ['Reading', 'Rederivation', 'External example'].reduce(
+      (sum, label) =>
+        sum + Number(text.match(new RegExp(`\\|\\s*${label}\\s*\\|\\s*(\\d+)\\s*\\|`))![1]),
+      0,
+    );
+    const verified = sources().filter((record) => record.status === 'verified').length;
+    assert.equal(stated, verified, 'the column should total the verified count');
+    // And the prose figure beside it, "N of M checkable sources".
+    // The README wraps its lines, so the phrase can straddle a newline.
+    const prose = text
+      .replace(/\s+/g, ' ')
+      .match(/(\d+) of (\d+) checkable sources are verified/);
+    assert.ok(prose, 'the README should state the checkable-source counts');
+    const checkable = sources().filter((record) => record.status !== 'convention').length;
+    assert.equal(Number(prose![1]), verified, 'verified');
+    assert.equal(Number(prose![2]), checkable, 'checkable');
+  });
+
+  test('and the compound count the README quotes in words', () => {
+    // "thirty-eight in the library" appears twice and the library is the
+    // thing that changes, so the words have to follow it.
+    const WORDS: Readonly<Record<number, string>> = {
+      38: 'thirty-eight',
+      39: 'thirty-nine',
+      40: 'forty',
+      50: 'fifty',
+      60: 'sixty',
+      70: 'seventy',
+      75: 'seventy-five',
+      80: 'eighty',
+      90: 'ninety',
+      100: 'one hundred',
+    };
+    const parsed = JSON.parse(
+      readFileSync(here('../data/compounds.json'), 'utf8'),
+    ) as { compounds: unknown[] };
+    const count = parsed.compounds.length;
+    const word = WORDS[count];
+    assert.ok(
+      word !== undefined,
+      `the library holds ${count} compounds and this test has no word for ` +
+        `that; add one, then update the README`,
+    );
+    assert.ok(
+      readme().includes(word),
+      `the library holds ${count} compounds, so the README should say ` +
+        `"${word}" and does not`,
+    );
+  });
+});

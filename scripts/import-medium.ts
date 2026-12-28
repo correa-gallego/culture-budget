@@ -71,8 +71,11 @@ async function read(mediumId: string): Promise<ImportedMedium> {
  * That is the better outcome because a library compound carries sourced
  * properties the formula cannot give: a pKa, a solubility, a density.
  * The match is deliberately strict. A fuzzy one that quietly picked the
- * anhydrous salt for a hydrate would put a 14% error into a recipe and
- * look like a success.
+ * anhydrous salt for a hydrate would put an error of between 5% and 105%
+ * into a recipe, depending on the hydrate, and look like a success. The
+ * range is the hydrate table in docs/theory/01-carbon-equivalence.md: the
+ * mildest case is maltose monohydrate and the worst is magnesium sulfate
+ * heptahydrate.
  *
  * Second, and this is what makes the import useful at all, the
  * ingredient's own name read as a formula. MediaDive names most of its

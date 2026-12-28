@@ -11,7 +11,7 @@
  *
  * The standard is MIEO, the Minimum Information Standard for Engineered
  * Organism Experiments, from Hecht, Filliben, Munro and Salit,
- * Communications Biology 1:231 (2018). It is a checklist in nine
+ * Communications Biology 1:219 (2018). It is a checklist in nine
  * categories, each marked
  * required or optional, and it was built empirically: the authors ran
  * factorial experiments over twenty-two factors to find which ones

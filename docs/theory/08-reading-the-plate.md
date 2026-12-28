@@ -22,10 +22,17 @@ package can supply.
 
 A plate reader emits a grid of well names and numbers. Which well held
 which treatment is in somebody's notebook. gcplyr will merge a design
-table if you hand it one, and the design table is precisely the artifact
-nobody keeps, because until now nothing produced it.
+table if you hand it one, and it can also generate one: `make_design()`
+and its companions are a documented part of the package. An earlier
+version of this paragraph said the design table was the artifact nobody
+keeps “because until now nothing produced it”, which was wrong about
+gcplyr specifically and is corrected in
+[`docs/landscape.md`](../landscape.md).
 
-The design page produced one. So the file can come back to it.
+What is true, and is narrower, is that a design table produced *here*
+carries things gcplyr's does not: the randomization seed, the edge
+policy, and the treatments as chemistry rather than as labels. The
+design page produced one. So the file can come back to it.
 
 ### Three things that need the map
 

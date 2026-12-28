@@ -1,8 +1,12 @@
 # 07 — Buffers, and the pKa that is not in the table
 
 This document exists because a unit audit found a quiet error in this
-repository, and because the same error is in most of the free buffer
-calculators on the web.
+repository: a tabulated pKa was being used where an apparent one was
+needed. An earlier version of this line added that the same error is in
+most of the free buffer calculators on the web. That was never checked
+and is probably false: the free calculators that were checked, listed in
+[`docs/landscape.md`](../landscape.md), make the correction and say so.
+The error was this project's own.
 
 ## The error
 
@@ -109,18 +113,26 @@ in, and all three reported:
   a carbon source, and in a carbon-limited experiment it is *the* carbon
   source.
 - **Ionic strength.** A trivalent ion contributes nine times what a
-  sodium ion does per mole. A 50 mmol/L citrate buffer carries about
-  0.27 mol/L of ionic strength, roughly six times what the same molarity
-  of acetate does, and more than a typical medium has in total. The page
-  says so when it happens, because the pKa correction was then made at an
-  ionic strength the medium cannot have.
+  sodium ion does per mole. A 50 mmol/L citrate buffer at pH 6.4 carries
+  0.22 mol/L of ionic strength, about four and a half times what the same
+  molarity of acetate carries at the same pH, and more than a typical
+  medium has in total. The page says so when it happens, because the pKa
+  correction was then made at an ionic strength the medium cannot have.
+
+  Both figures move with pH, which is why each is quoted with one. The
+  citrate pool runs from 0.12 mol/L at pH 5 to 0.30 at full
+  deprotonation, and the acetate pool from 0.025 mol/L at its own pKa to
+  0.05 once fully ionized. Comparing the two at their respective working
+  pH values, rather than at one, gives about nine times instead; comparing
+  the fully ionized forms gives six. The figure here is the one the page
+  reports, which is both buffers at one stated pH.
 - **Osmolality.** Every counterion counts.
 
 The ionic strength is computed over **one** buffer pool at the charge it
 carries at that pH, not by adding the salt and the acid as two
 independent compounds. Doing it the second way charges the salt's anion
 at its formula charge regardless of pH and counts the pool twice; it
-comes out about 8% high for citrate at pH 6.4, and always in the same
+comes out about 11% high for citrate at pH 6.4, and always in the same
 direction.
 
 ## What this does not do
@@ -148,9 +160,22 @@ direction.
 - A cationic acid's pKa rises by exactly as much as a neutral one's
   falls.
 - At zero ionic strength the correction is the identity.
-- Independent corroboration that the correction belongs here at all:
-  eQuilibrator computes Gibbs energies at a chosen ionic strength for the
-  same reason, the commercial buffer calculators that state their method
-  use Davies, and the University of Liverpool's buffer tool documents a
-  Debye-Hückel correction. A survey of open-source tools found none that
-  does this for culture media, which is why the page exists.
+- Corroboration that the correction belongs here at all: eQuilibrator
+  computes Gibbs energies at a chosen ionic strength for the same reason,
+  and CurTiPot, a free workbook older than this project, estimates
+  activity coefficients by the same Davies equation and reports apparent
+  dissociation constants from them.
+
+  **Two things this list claimed until 28 December 2026 were wrong.** It
+  counted “the University of Liverpool's buffer tool” as corroboration
+  separate from phbuffers.org. They are one tool: phbuffers.org is
+  Beynon's, it moved with him to Liverpool, and the Liverpool address
+  still serves it down to the misspelled `BuffferCalc` in the path.
+  Counting it twice inflated the evidence. And it said a survey found no
+  open-source tool doing this for culture media “which is why the page
+  exists”. The correction is not what makes this page worth having:
+  phbuffers.org does it, CurTiPot does it with the same equation this
+  code uses, and the commercial tools do it. Neither is the polyprotic
+  treatment, which CurTiPot also has. What is left is costing the buffer
+  as a medium component, and [`docs/landscape.md`](../landscape.md) now
+  says so. The page exists for that, not for the correction.

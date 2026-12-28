@@ -6,6 +6,7 @@ import {
   steadyState,
   type MonodParameters,
 } from '../src/core/chemostat.ts';
+import { generationsPerCycle } from '../src/core/transfer.ts';
 
 /** Aerobic yeast on glucose, in mg/L for substrate. */
 const yeast: MonodParameters = {
@@ -306,5 +307,14 @@ describe('the steady state satisfies the balances it was derived from', () => {
       `${optimum.dilutionRatePerHour} vs ${best.rate}`,
     );
     assert.ok(optimum.productivity >= best.productivity - 1e-9);
+  });
+});
+
+describe('the figures docs/theory/04-chemostat.md quotes', () => {
+  test('a 1:100 daily transfer is 6.64 generations and D = 0.192 /h', () => {
+    const generations = generationsPerCycle(100);
+    assert.ok(Math.abs(generations - 6.64) < 0.005, `${generations}`);
+    const rate = equivalentDilutionRate(generations, 24);
+    assert.ok(Math.abs(rate - 0.192) < 0.0005, `${rate}`);
   });
 });
