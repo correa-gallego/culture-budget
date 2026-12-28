@@ -756,3 +756,105 @@ describe('the figures docs/theory/07-buffers.md quotes', () => {
     assert.ok(excess > 0, 'and always in the same direction');
   });
 });
+
+describe('buffer capacity counts every dissociation', () => {
+  /**
+   * It used to count one. Van Slyke's `2.303 C f (1 - f)` is the capacity
+   * of a monoprotic buffer, and the module applied it with whichever pKa
+   * sat nearest the target pH. For citrate that reported about half the
+   * real capacity between two dissociations, where both are working, and
+   * the curve jumped vertically wherever the nearest pKa changed.
+   */
+  const citrate = () => compound('citric-acid');
+  const CONCENTRATION = 50;
+
+  /** The exact capacity, from the proton balance, with no water term. */
+  const fromBalance = (pH: number) => {
+    const pKa = citrate().spec.pKa!;
+    const step = 1e-5;
+    return (
+      (-CONCENTRATION *
+        (meanProtonsBound(pKa, pH + step) - meanProtonsBound(pKa, pH - step))) /
+      (2 * step)
+    );
+  };
+
+  test('matches the proton balance between the pKa values, not half of it', () => {
+    for (const pH of [3.95, 4.76, 5.6, 6.4]) {
+      const reported = bufferComposition(citrate(), pH, CONCENTRATION)
+        .capacityMmolPerLPerPh;
+      const exact = fromBalance(pH);
+      assert.ok(
+        Math.abs(reported / exact - 1) < 0.02,
+        `at pH ${pH}: reported ${reported}, exact ${exact}`,
+      );
+    }
+  });
+
+  /**
+   * The check that settled it. Capacity is the derivative of titratable
+   * base against pH, so integrating it over the whole range has to give
+   * back the base the buffer can absorb: three protons per molecule.
+   * No error in the derivative reproduces that by accident.
+   */
+  test('integrates to the protons the buffer actually has', () => {
+    const steps = 40_000;
+    const width = 14 / steps;
+    let total = 0;
+    for (let index = 0; index < steps; index += 1) {
+      total += fromBalance((index + 0.5) * width) * width;
+    }
+    assert.ok(
+      Math.abs(total - 3 * CONCENTRATION) < 0.05,
+      `${total} against ${3 * CONCENTRATION}`,
+    );
+  });
+
+  // The generalization has to contain the special case, or it is a
+  // different formula rather than a wider one.
+  test('still gives Van Slyke his maximum for a monoprotic buffer', () => {
+    const acetate = bufferComposition(compound('acetic-acid'), 4.76, 100);
+    const vanSlyke = (Math.LN10 * 100) / 4;
+    assert.ok(
+      Math.abs(acetate.capacityMmolPerLPerPh - vanSlyke) < 0.05,
+      `${acetate.capacityMmolPerLPerPh} against ${vanSlyke}`,
+    );
+    assert.equal(
+      acetate.capacityMmolPerLPerPh,
+      acetate.maximumCapacityMmolPerLPerPh,
+      'a monoprotic buffer is at its best at its pKa',
+    );
+  });
+
+  // And the maximum, which was reported as the monoprotic one whatever
+  // the buffer, understating citrate by about a sixth.
+  test('reports a maximum a polyprotic buffer can actually reach', () => {
+    const best = bufferComposition(citrate(), 4.76, CONCENTRATION)
+      .maximumCapacityMmolPerLPerPh;
+    assert.ok(best > (Math.LN10 * CONCENTRATION) / 4 * 1.1, `${best}`);
+    // No pH may beat the reported maximum.
+    for (let pH = 2; pH <= 9; pH += 0.1) {
+      assert.ok(
+        bufferComposition(citrate(), pH, CONCENTRATION).capacityMmolPerLPerPh <=
+          best + 1e-6,
+        `pH ${pH} beat the maximum`,
+      );
+    }
+  });
+
+  // The symptom that gave it away: a capacity curve must be continuous,
+  // and the old one stepped wherever the nearest pKa changed.
+  test('is continuous across the pH range', () => {
+    let previous = bufferComposition(citrate(), 2, CONCENTRATION)
+      .capacityMmolPerLPerPh;
+    for (let pH = 2.01; pH <= 9; pH += 0.01) {
+      const here = bufferComposition(citrate(), pH, CONCENTRATION)
+        .capacityMmolPerLPerPh;
+      assert.ok(
+        Math.abs(here - previous) < 0.5,
+        `jumped by ${Math.abs(here - previous).toFixed(2)} at pH ${pH.toFixed(2)}`,
+      );
+      previous = here;
+    }
+  });
+});

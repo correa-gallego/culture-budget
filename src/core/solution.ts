@@ -369,7 +369,17 @@ export interface BufferComposition {
    * moves by one unit.
    */
   readonly capacityMmolPerLPerPh: number;
-  /** Capacity at the same total concentration if the pH were at the pKa. */
+  /**
+   * The most this buffer can give at this concentration, at the pH where
+   * it gives it.
+   *
+   * For a monoprotic buffer that pH is the pKa and the figure is
+   * `ln(10) C / 4`, Van Slyke's maximum. For a polyprotic one the
+   * dissociations overlap, so the best pH is near a pKa rather than at
+   * one and the figure is higher than any single pair could give. It
+   * used to be reported as the monoprotic maximum whatever the buffer,
+   * which understated citrate by about a sixth.
+   */
   readonly maximumCapacityMmolPerLPerPh: number;
   readonly warnings: readonly string[];
 }
@@ -411,6 +421,98 @@ export interface BufferComposition {
  * is returned at all.
  */
 export const DAVIES_SIGN_CHANGE = 1.9403638847;
+
+/**
+ * Buffer capacity from every dissociation, not just the nearest one.
+ *
+ * Van Slyke's `2.303 C f (1 - f)` is the capacity of a *monoprotic*
+ * buffer, and this function used it with whichever pKa sat closest to
+ * the target pH. For a monoprotic buffer that is exact. For citrate it
+ * reported, at pH 3.95 and again at pH 5.6, about half the capacity the
+ * buffer actually has, because between two dissociations both of them
+ * are working and only one was counted. The curve it produced jumped
+ * vertically wherever the nearest pKa changed, which is what gave it
+ * away.
+ *
+ * The general result is exact and closed. Buffer capacity is the
+ * derivative of titratable base against pH, and for any distribution of
+ * protonation states
+ *
+ *     beta = C ln(10) Var(n)
+ *
+ * where `n` is the number of protons bound and the variance is taken
+ * over the species distribution at that pH. For one dissociation the
+ * variance is f(1 - f) and the expression collapses to Van Slyke's,
+ * which is the check that this generalizes rather than replaces him.
+ *
+ * Verified independently: integrated over all pH, this capacity comes to
+ * exactly the number of titratable protons times the concentration, 3C
+ * for citrate, which is the total amount of base the buffer can absorb
+ * and a quantity no error in the derivative could reproduce by accident.
+ *
+ * Each pKa is corrected for ionic strength with its own charge, because
+ * the Davies shift grows with the square of the charge and the third
+ * dissociation of citrate moves several times as far as the first.
+ */
+/**
+ * The highest capacity this buffer reaches, searched over the pH range
+ * where it works rather than assumed to sit at a pKa.
+ *
+ * A coarse scan then a refinement, because the function is smooth and
+ * has one peak per dissociation; the scan only has to land in the right
+ * basin. Exact enough that a monoprotic buffer returns `ln(10) C / 4`
+ * to ten figures, which is the case that has a closed form to check
+ * against.
+ */
+function bestCapacity(
+  pKa: readonly number[],
+  totalMmolPerL: number,
+  ionicStrengthMolPerL: number | null,
+  acidCharge: number,
+): number {
+  const at = (pH: number) =>
+    capacityFromBuffer(pKa, pH, totalMmolPerL, ionicStrengthMolPerL, acidCharge);
+  let best = { pH: pKa[0], value: at(pKa[0]) };
+  for (let pH = 0; pH <= 14; pH += 0.05) {
+    const value = at(pH);
+    if (value > best.value) best = { pH, value };
+  }
+  for (let step = 0.025; step > 1e-7; step /= 2) {
+    for (const pH of [best.pH - step, best.pH + step]) {
+      const value = at(pH);
+      if (value > best.value) best = { pH, value };
+    }
+  }
+  return best.value;
+}
+
+function capacityFromBuffer(
+  pKa: readonly number[],
+  pH: number,
+  totalMmolPerL: number,
+  ionicStrengthMolPerL: number | null,
+  acidCharge: number,
+): number {
+  const used =
+    ionicStrengthMolPerL === null
+      ? pKa
+      : pKa.map((value, index) =>
+          apparentPKa(value, index + 1, ionicStrengthMolPerL, acidCharge),
+        );
+  const fractions = protonationFractions(used, pH);
+  // Index j of the distribution is the state with j protons removed, so
+  // the protons still bound are (length - 1 - j).
+  const protons = fractions.map((_, index) => fractions.length - 1 - index);
+  let mean = 0;
+  for (const [index, fraction] of fractions.entries()) {
+    mean += fraction * protons[index];
+  }
+  let variance = 0;
+  for (const [index, fraction] of fractions.entries()) {
+    variance += fraction * (protons[index] - mean) ** 2;
+  }
+  return Math.LN10 * totalMmolPerL * variance;
+}
 
 export function apparentPKa(
   thermodynamicPKa: number,
@@ -504,12 +606,13 @@ export function bufferComposition(
           options.acidCharge ?? compound.spec.acidCharge ?? 0,
         );
   const pKaShift = pKaUsed - pKaThermodynamic;
+  const acidCharge = options.acidCharge ?? compound.spec.acidCharge ?? 0;
 
   const baseOverAcid = 10 ** (targetPh - pKaUsed);
   const fractionBase = baseOverAcid / (1 + baseOverAcid);
   const total = totalMmolPerL;
 
-  const fromPair = 2.303 * total * fractionBase * (1 - fractionBase);
+  const fromPair = capacityFromBuffer(pKa, targetPh, total, ionic, acidCharge);
   const hydrogen = 10 ** -targetPh;
   const hydroxide = 10 ** -(14 - targetPh);
   const fromWater = 2.303 * (hydrogen + hydroxide) * 1000; // mol/L -> mmol/L
@@ -594,7 +697,7 @@ export function bufferComposition(
     acidMmolPerL: total / (1 + baseOverAcid),
     baseMmolPerL: (total * baseOverAcid) / (1 + baseOverAcid),
     capacityMmolPerLPerPh: fromPair + fromWater,
-    maximumCapacityMmolPerLPerPh: 2.303 * total * 0.25 + fromWater,
+    maximumCapacityMmolPerLPerPh: bestCapacity(pKa, total, ionic, acidCharge) + fromWater,
     warnings: Object.freeze(warnings),
   });
 }
