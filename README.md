@@ -61,13 +61,17 @@ culture-budget computes those consequences before the medium is made.
 
 ## Where to start
 
-**[Before you make the medium](https://correa-gallego.github.io/culture-budget/guide.html)**
-walks through the nine decisions you make before you inoculate, in the order you make them, and
-what each one changes while you are not looking: that equal mass is not equal carbon, that the
-nutrient meant to limit growth may not be the one that runs out, that the pKa in the table is not
-the pKa in your medium, that triplicate detects a 31% difference and nothing smaller. Each step
-ends with a link that opens the calculator with that example already in it. Every figure in it is
-checked against the engine by the test suite.
+**[Before you make the medium](https://correa-gallego.github.io/culture-budget/guide.html)** is an
+introduction to the whole of this, for a reader who does not yet know which page they need. It
+walks through the nine decisions you make before you inoculate, in the order you make them,
+introducing each quantity and then showing what it moves while you are not looking: that equal mass
+is not equal carbon, that the nutrient meant to limit growth may not be the one that runs out, that
+the pKa in the table is not the pKa in your medium, that triplicate detects a 31% difference and
+nothing smaller, that a chemostat's residual substrate ignores the feed entirely.
+
+Seven figures, every one drawn from the same engine the calculators run on. Each step ends with a
+link that opens the calculator with that example already loaded, and a link to the derivation. Every
+number in its text is read back out of the page by the test suite and checked against the engine.
 
 ## The calculators
 

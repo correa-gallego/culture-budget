@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Before you make the medium</title>
-<meta name="description" content="What a growth experiment holds constant, and what it does not. Nine decisions in the order you make them, each with the thing that catches people, and a calculator loaded with the example.">
+<meta name="description" content="An introduction to what a growth experiment holds constant and what it does not: carbon equivalence, limiting nutrients, buffers, pipetting, replicates, plate layout, continuous culture, counting and reporting, with the figures and the worked examples.">
 <link rel="canonical" href="https://correa-gallego.github.io/culture-budget/guide.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="culture-budget">
 <meta property="og:title" content="Before you make the medium">
-<meta property="og:description" content="What a growth experiment holds constant, and what it does not. Nine decisions in the order you make them, each with the thing that catches people, and a calculator loaded with the example.">
+<meta property="og:description" content="An introduction to what a growth experiment holds constant and what it does not: carbon equivalence, limiting nutrients, buffers, pipetting, replicates, plate layout, continuous culture, counting and reporting, with the figures and the worked examples.">
 <meta property="og:url" content="https://correa-gallego.github.io/culture-budget/guide.html">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -39,69 +39,129 @@
 <div class="wrap">
 <header class="masthead">
   <h1>Before you make the medium</h1>
-  <p class="lede">A growth experiment compares cultures under conditions you believe are matched except in one respect. Almost everything that has to be matched is a consequence of the recipe rather than something written on the jar. This is a walk through the nine decisions you make before you inoculate, in the order you make them, and what each one changes while you are not looking.</p>
+  <p class="lede">A growth experiment compares cultures under conditions you believe are matched except in one respect. Almost everything that has to be matched is a consequence of the recipe rather than something written on the jar. This is an introduction to the nine decisions you make before you inoculate, in the order you make them, with the quantity each one moves while you are not looking.</p>
 </header>
 
 <main id="main">
 
 <div class="subpanel guide">
-  <p class="muted">Each step below ends with a link that opens the calculator with that example already in it, and a link to the derivation for anyone who wants the algebra. Nothing here needs reading in order, but the order is the argument: every decision narrows the next one.</p>
+  <p class="muted">No previous microbiology is assumed, only general chemistry. Each step introduces the quantity, shows it, works an example through, and ends with a link that opens the calculator with that example already in it, next to a link to the full derivation for anyone who wants the algebra. Every figure and every number here is computed by the same engine the calculators use, and checked against it by the test suite.</p>
 </div>
 
 <div class="subpanel guide" id="compare">
   <h3>1. What am I comparing?</h3>
-  <p>You decide to compare growth on two carbon sources, and you put in the same mass of each, because that is what the protocol says and what the balance measures.</p>
-  <p><b>Equal mass is not equal carbon.</b> A gram of glucose and a gram of acetate hold different numbers of carbon atoms, so a difference you read as biology may be a difference in how much carbon you supplied. Matching on carbon instead, starting from 10 g/L of glucose:</p>
+
+  <p>You want to know whether an organism grows better on one carbon source than another, so you make two media that differ only in the carbon source, and you put in the same mass of each. Ten grams per liter of glucose, ten grams per liter of acetate.</p>
+
+  <p><b>A gram is not a unit the cell recognizes.</b> What a heterotroph consumes is carbon atoms, and how many of those arrive in a gram depends on the molecule. Glucose is C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>: six carbons in 180 g/mol, so 40% of its mass is carbon. Sodium acetate trihydrate is C<sub>2</sub>H<sub>3</sub>NaO<sub>2</sub> &middot; 3H<sub>2</sub>O: two carbons in 136 g/mol, and once you set aside the sodium and the three waters that travel with it in the bottle, 18% of its mass is carbon.</p>
+
+  <p>So matching by mass does not match the carbon. To match the carbon you solve for the mass of each compound that delivers the same moles of it. Starting from 10 g/L of glucose:</p>
+
   <table class="results">
-    <thead><tr><th>Carbon source</th><th>To weigh</th></tr></thead>
+    <thead><tr><th>Carbon source</th><th>To weigh</th><th>Why it differs</th></tr></thead>
     <tbody>
-      <tr><td>D-Glucose (anhydrous)</td><td>10.000 g/L</td></tr>
-      <tr><td>Ethanol</td><td>7.672 g/L</td></tr>
-      <tr><td>Glycerol</td><td>10.224 g/L</td></tr>
-      <tr><td>Sodium acetate trihydrate</td><td>22.660 g/L</td></tr>
+      <tr><td>D-Glucose (anhydrous)</td><td>10.000 g/L</td><td class="col-label">the reference</td></tr>
+      <tr><td>Ethanol</td><td>7.672 g/L</td><td class="col-label">more carbon per gram, so less to weigh</td></tr>
+      <tr><td>Glycerol</td><td>10.224 g/L</td><td class="col-label">almost the same carbon fraction</td></tr>
+      <tr><td>Sodium acetate trihydrate</td><td>22.660 g/L</td><td class="col-label">water of hydration and a counterion</td></tr>
     </tbody>
   </table>
-  <p>The acetate is the one worth staring at: <b>2.27 times the mass</b>, because two thirds of what you weigh out is water of hydration and a sodium ion, neither of which is carbon. Weigh 10 g/L of it and you have supplied 44% of the carbon you thought.</p>
-  <p>Matching on carbon does not match everything. These four treatments still differ in electrons, which is what the cell actually spends, and in osmolality. The calculator reports what the basis you chose leaves unmatched, because something is always left unmatched.</p>
+
+  <p>The acetate is the one worth staring at. It takes <b>2.27 times the mass</b>, because two thirds of what you weigh out is not carbon at all. Put in 10 g/L of it and you have supplied 44% of the carbon you intended, and a growth difference of that size is not biology.</p>
+
+  <p><b>Carbon is not the only basis, and that matters.</b> Cells spend electrons as well as building with carbon. The degree of reduction, written &gamma;, counts the electrons available per carbon atom: 4.00 for glucose, 4.67 for glycerol, 6.00 for ethanol. Match four treatments on carbon and they still differ by half in electrons. Match them on electrons and they differ in carbon. Something is always left unmatched, and the honest move is to choose which, and say so.</p>
+
+  <figure class="figure">
+    <picture>
+      <source media="(max-width: 620px)" srcset="assets/same-mass-tall.svg" width="270" height="554">
+      <img src="assets/same-mass.svg" width="605" height="198" loading="lazy" alt="Three panels. At 10 g/L of each, carbon delivered runs from 44% to 130% of glucose. Matched on carbon, the mass to weigh runs from 7.67 to 22.66 g/L. Matched on carbon, electrons still run from 100% to 150%.">
+    </picture>
+    <figcaption>Six carbon sources. <b>a</b>, the same mass is not the same carbon. <b>b</b>, the masses that do match the carbon. <b>c</b>, matched on carbon, the electrons are still unmatched.</figcaption>
+  </figure>
+
   <p class="actions"><a href="carbon.html#lang=en&amp;ref=glucose&amp;amount=10&amp;unit=gPerL&amp;basis=carbon&amp;liters=1&amp;with=ethanol%2Cglycerol%2Csodium-acetate-trihydrate">Open this example</a> &middot; <a href="https://github.com/correa-gallego/culture-budget/blob/main/docs/theory/01-carbon-equivalence.md">The derivation</a></p>
 </div>
 
 <div class="subpanel guide" id="limiting">
   <h3>2. What runs out first?</h3>
-  <p>You design a medium to be limited by carbon, so that growth stops when the carbon does and the comparison is about the carbon.</p>
-  <p><b>The nutrient meant to limit growth may not be the one that runs out.</b> Take a standard defined yeast medium: 20 g/L glucose, 5 g/L ammonium sulfate, 1 g/L KH<sub>2</sub>PO<sub>4</sub>, 0.5 g/L MgSO<sub>4</sub>&middot;7H<sub>2</sub>O. Carbon allows 333.0 C-mmol/L of biomass. Potassium allows <b>334.0</b>.</p>
-  <p>A third of one percent apart. That is well inside the uncertainty on the yield and on the biomass composition, so this medium is not carbon-limited in any useful sense: it is carbon- and potassium-limited together. A culture that came up short would be blamed on the glucose, and the potassium came in as a counterion on the phosphate salt, where nobody was looking for it.</p>
+
+  <p>A batch culture grows until something runs out. Which thing runs out decides how much biomass you get, and it decides what your experiment is about: a medium meant to test carbon limitation that runs out of nitrogen is an experiment about nitrogen.</p>
+
+  <p><b>This is the law of the minimum</b>, stated for plants by Sprengel and popularized by Liebig: growth is set by the scarcest resource, not by the total supply. You compute it by budgeting. Biomass has a composition, roughly CH<sub>1.8</sub>O<sub>0.5</sub>N<sub>0.2</sub> for a generic bacterium with phosphorus, sulfur and some metals besides, so a mole of biomass carbon demands a known amount of every element. Divide what you supplied by what a unit of biomass demands, once per element, and the smallest answer is the ceiling.</p>
+
+  <p>Carbon is the exception, because most of the carbon a cell consumes leaves as CO<sub>2</sub> rather than becoming biomass. Its demand is not one but one over the yield, typically 0.4 to 0.6 aerobically, which is why the calculator asks for a yield and will not guess it.</p>
+
+  <figure class="figure">
+    <img src="assets/guide/limiting-light.svg" loading="lazy" alt="Biomass ceiling against ammonium supplied, at a fixed glucose concentration. The ceiling rises in a straight line while nitrogen is scarce, then becomes flat once carbon takes over, with the switch marked." width="700" height="332">
+    <figcaption>At a fixed glucose supply, adding nitrogen raises the ceiling until carbon becomes the scarcest thing. Past the switch, more nitrogen buys nothing at all.</figcaption>
+  </figure>
+
+  <p><b>The trap is that the element which runs out is often not the one you were thinking about.</b> Take a standard defined yeast medium: 20 g/L glucose, 5 g/L ammonium sulfate, 1 g/L KH<sub>2</sub>PO<sub>4</sub>, 0.5 g/L MgSO<sub>4</sub> &middot; 7H<sub>2</sub>O. Carbon allows 333.0 C-mmol/L of biomass. Potassium allows <b>334.0</b>.</p>
+
+  <p>A third of one percent apart, which is well inside the uncertainty on the yield and on the published biomass composition. This medium is not carbon-limited in any useful sense; it is carbon- and potassium-limited together. A culture that came up short would be blamed on the glucose, and the potassium arrived as a counterion on the phosphate salt, where nobody was looking for it.</p>
+
   <p class="actions"><a href="limiting.html#biomass=s-cerevisiae&amp;yield=0.5&amp;medium=glucose_111.01*ammonium-sulfate_37.84*potassium-phosphate-monobasic_7.35*magnesium-sulfate-heptahydrate_2.03">Open this example</a> &middot; <a href="https://github.com/correa-gallego/culture-budget/blob/main/docs/theory/02-limiting-nutrient.md">The derivation</a></p>
 </div>
 
 <div class="subpanel guide" id="buffer">
   <h3>3. What holds the pH?</h3>
-  <p>You pick a buffer, look up its pKa, and work out how much acid and how much salt to weigh.</p>
-  <p><b>The pKa in the table is not the pKa in your medium.</b> A tabulated constant is defined at zero ionic strength, and a medium is not there. For 50 mmol/L of citrate at pH 6.4, in a medium at an ionic strength of 0.1 mol/L:</p>
+
+  <p>Growing cells acidify their medium. A buffer is a weak acid together with its conjugate base, and it resists that because the pair can absorb or release protons without the free proton concentration moving much.</p>
+
+  <p><b>Buffer capacity</b>, written &beta;, is the quantity that says how well. It is the amount of strong acid or base the medium can take per unit of pH, and it is largest when the acid and its base are present in equal amounts, which happens at the pH equal to the pKa. One pH unit away it has already fallen to a third of that.</p>
+
+  <p>A polyprotic acid such as citric acid has three dissociations, with pKa values of 3.13, 4.76 and 6.40, so it has three such peaks and works over a much wider range than any one of them would.</p>
+
+  <p><b>The pKa in the table is not the pKa in your medium.</b> A tabulated constant is a thermodynamic one: it is defined at zero ionic strength, where ions do not feel each other. A medium is full of ions, each one screening the others, and the screening makes it easier to pull a proton off a charged acid. The correction is Debye&ndash;H&uuml;ckel, in the Davies form, and it grows with the square of the charge, so the third dissociation of citrate moves several times as far as the first.</p>
+
+  <figure class="figure">
+    <img src="assets/guide/buffers-light.svg" loading="lazy" alt="Buffer capacity against pH for 50 mmol per liter of citrate, as three overlapping peaks. A second curve, for the same citrate in a medium at 0.15 molar ionic strength, sits shifted and falls away sooner. At pH 7 the first curve reads 19 and the second 7." width="700" height="332">
+    <figcaption>Citrate at 50 mmol/L: three dissociations, three peaks. In a real medium the whole curve moves, and at pH 7, where most media sit, the tabulated constant promises nearly three times the capacity the medium actually has.</figcaption>
+  </figure>
+
+  <p>It changes what you weigh, too. For 50 mmol/L of citrate at pH 6.4 in a medium at an ionic strength of 0.1 mol/L:</p>
+
   <table class="results">
     <thead><tr><th>Working from</th><th>Acid to weigh</th></tr></thead>
     <tbody>
-      <tr><td>the pKa in the table</td><td>8.6 mmol/L acid</td></tr>
-      <tr><td>the pKa corrected to the medium</td><td>3.8 mmol/L acid</td></tr>
+      <tr><td>the pKa in the table</td><td>8.6 mmol/L</td></tr>
+      <tr><td>the pKa corrected to the medium</td><td>3.8 mmol/L</td></tr>
     </tbody>
   </table>
-  <p>You would weigh <b>2.25 times as much acid</b> as you need, and land at the wrong pH. The calculator has a switch for the correction so you can watch the recipe move.</p>
-  <p>The second thing a buffer does is cost. Citrate carries three charges and arrives with three sodium ions, so it is also a source of ionic strength, of osmolality and, in this case, of carbon. A buffer chosen for its pKa can quietly become a carbon source in an experiment about carbon.</p>
+
+  <p>You would weigh <b>2.25 times as much acid</b> as you need, and land at the wrong pH. The calculator has a switch for the correction, so you can watch the recipe move.</p>
+
+  <p><b>And a buffer is never only a buffer.</b> Citrate carries three charges and arrives with three sodium ions, so it is also a source of ionic strength and of osmolality. It is also six carbons, which in an experiment about carbon is a carbon source nobody declared. The page reports all three, because a buffer chosen for its pKa can quietly become a treatment.</p>
+
   <p class="actions"><a href="buffers.html#buffer=citric-acid&amp;ph=6.4&amp;total=50&amp;ionic=0.1&amp;correct=yes">Open this example</a> &middot; <a href="buffers.html#buffer=citric-acid&amp;ph=6.4&amp;total=50&amp;ionic=0.1&amp;correct=no">The same one with the correction off</a> &middot; <a href="https://github.com/correa-gallego/culture-budget/blob/main/docs/theory/07-buffers.md">The derivation</a></p>
 </div>
 
 <div class="subpanel guide" id="make">
   <h3>4. How do I actually make it?</h3>
-  <p>The recipe is settled. Now you need a stock, a dilution, and a way to get a small amount of something into a large volume.</p>
+
+  <p>The recipe is settled. Making it means weighing solids, dissolving them as concentrated stocks, and pipetting a little of each into a lot of water. Stocks exist because weighing 4 mg accurately is harder than weighing 400 mg once and pipetting a hundredth of it, and because some components have to be sterilized apart: heat caramelizes sugars and precipitates phosphates with calcium and magnesium, so those are filtered rather than autoclaved.</p>
+
   <p><b>The arithmetic can ask for a volume you cannot deliver.</b> A plan that calls for 1.8 &micro;L of a concentrated stock is arithmetically correct and practically worthless: at that volume the liquid left in the tip and wetting its walls stop being a correction and start being the measurement.</p>
-  <p>The floor is not a universal number. It is a property of your smallest pipette, because the error of an air-displacement pipette scales with its nominal volume and not with what you ask of it. Set it to a tenth of that pipette's nominal volume. When an aliquot falls below it, the calculator works out the intermediate dilution that fixes it, rather than only warning you.</p>
+
+  <p>The floor is not a universal number, which is the part people get wrong. It is a property of your smallest pipette, because the error of an air-displacement pipette scales with its nominal volume rather than with what you ask of it: a P2 delivers 1 &micro;L to a few percent, and a P1000 asked for the same volume is meaningless. Set the floor to a tenth of your smallest pipette's nominal volume. When an aliquot falls below it, the calculator works out the intermediate dilution that fixes it, rather than only warning you.</p>
+
   <p class="actions"><a href="stocks.html">Open the stock planner</a> &middot; <a href="lookup.html">Look up a compound that is not in the library</a></p>
 </div>
 
 <div class="subpanel guide" id="replicates">
   <h3>5. How many of each?</h3>
+
   <p>Three replicates. It is what everybody runs, and it fits the plate.</p>
-  <p><b>Triplicate against a 10% spread between replicates detects a 31% difference, and nothing smaller.</b> Not 10%, not 15%. If the effect you are looking for is a 20% change, three replicates will usually fail to see it, and the experiment will have cost the same as one that could.</p>
+
+  <p><b>What replicates buy is the ability to tell a real difference from noise</b>, and how many you need depends on two things: how big a difference you care about, and how much your replicates scatter when nothing is different. That scatter, as a fraction of the mean, is the coefficient of variation, and it is the number nobody can tell you. It comes from your hands, your plate reader and your organism.</p>
+
+  <figure class="figure">
+    <img src="assets/guide/replicates-light.svg" loading="lazy" alt="Smallest detectable difference against replicate count, for spreads of 5, 10 and 20 percent. All three curves fall steeply to about six replicates and then flatten. Triplicate at a 10 percent spread detects 31 percent." width="700" height="332">
+    <figcaption>Three curves, because the answer is meaningless without the spread. Past six or so replicates all three flatten: doubling the work stops buying resolution.</figcaption>
+  </figure>
+
+  <p><b>Triplicate against a 10% spread detects a 31% difference, and nothing smaller.</b> If the effect you are hunting is a 20% change, three replicates will usually fail to find it, and the experiment will have cost what a conclusive one would have cost.</p>
+
   <table class="results">
     <thead><tr><th>To detect</th><th>Replicates needed</th></tr></thead>
     <tbody>
@@ -110,56 +170,98 @@
       <tr><td>a 20% difference</td><td>6</td></tr>
     </tbody>
   </table>
-  <p>Every one of those numbers depends on the spread between your replicates, which nobody can tell you. It has to come from your own hands and your own plate reader, and a coefficient of variation borrowed from somebody else's assay is a guess wearing a decimal point. The design page will measure it from a plate you have already run.</p>
+
+  <p>These come from the exact non-central t distribution rather than the normal approximation, which matters precisely where biology works: at three or four replicates the approximation is optimistic. And a coefficient of variation borrowed from somebody else's assay is a guess wearing a decimal point, so the design page will measure yours from a plate you have already run.</p>
+
   <p class="actions"><a href="design.html">Open the design page</a> &middot; <a href="https://github.com/correa-gallego/culture-budget/blob/main/docs/theory/06-replicates.md">The derivation</a></p>
 </div>
 
 <div class="subpanel guide" id="layout">
   <h3>6. Where does each one sit?</h3>
-  <p>You have your treatments and your replicate count. Now they go on a plate.</p>
-  <p><b>Position is a treatment you did not mean to apply.</b> The wells around the edge of a microplate lose water faster than the ones in the middle, so a column of them is a column of slowly concentrating medium. Put a treatment there and you have confounded it with evaporation.</p>
-  <p>The other half is randomization, and the thing people miss is that a layout you cannot reproduce is not a record. The design page keeps the seed, so the same layout comes back, and the plate map exports one row per well. That is the shape a growth-curve package merges against a reader file, and it is the artifact nobody keeps.</p>
+
+  <p>You have your treatments and your replicate count. Now they go on a plate, and where they go is a decision even when it is made by habit.</p>
+
+  <p><b>Position is a treatment you did not mean to apply.</b> The wells around the edge of a microplate lose water faster than the ones in the middle, so a column of them is a column of slowly concentrating medium. Put one treatment along an edge and you have confounded it with evaporation, permanently and invisibly.</p>
+
+  <p>The usual answers are to leave the ring empty, to fill it with water so that it evaporates instead of your samples, or to use it and accept the gradient. The page asks which you want rather than choosing for you, and tells you how many wells each choice leaves.</p>
+
+  <p><b>Then randomize, and keep the seed.</b> Randomizing breaks the link between position and treatment, so a gradient becomes noise rather than bias. But a layout you cannot reproduce is not a record: next week you will not know which well held what. The page draws the layout from a seed you can write down, so the same number gives the same plate forever. The well map exports one row per well, which is the shape a growth-curve package merges against a reader file, and it is the artifact almost nobody keeps.</p>
+
   <p class="actions"><a href="design.html">Open the design page</a></p>
 </div>
 
 <div class="subpanel guide" id="regime">
   <h3>7. How do I keep it going?</h3>
-  <p>Either you transfer a fraction into fresh medium every day, or you feed medium in continuously and let it overflow.</p>
-  <p><b>In a chemostat, the residual substrate does not depend on how much you feed.</b> At a dilution rate of 0.2 per hour, feeding 2 g/L and feeding 10 g/L both leave 3.33 mg/L of substrate in the vessel. The feed sets the biomass, from 899 to 4499 mg/L. Only the dilution rate moves the residual, because at steady state the population grows at exactly the rate you wash it out, and the substrate settles wherever Monod says that rate lives.</p>
-  <p>In serial transfer the trap is different: the bottleneck. A 1:1000 transfer sounds thorough and adapts at <b>7%</b> of the rate a 1:5 transfer achieves on the same schedule, because most of the variation you created is thrown away at every pass.</p>
+
+  <p>A batch culture is a closed system: it grows, exhausts something, and stops. To keep cells growing for weeks there are two ways, and they select for different things.</p>
+
+  <p><b>Serial transfer</b> moves a fraction of the culture into fresh medium at intervals. It is simple, needs no equipment, and the fraction you move is the whole story: it sets how many generations happen per cycle, and it throws away everything it leaves behind.</p>
+
+  <p><b>Continuous culture</b>, in a chemostat, feeds fresh medium in and lets the culture overflow at the same rate. The quantity you set is the dilution rate D, the volume of medium per volume of culture per hour, and at steady state the population grows at exactly that rate: any faster and it would accumulate, any slower and it would wash away.</p>
+
+  <p>That has a consequence worth sitting with. <b>The residual substrate does not depend on how much you feed.</b> Monod kinetics say the growth rate rises with substrate and then saturates; at steady state the substrate settles at whatever concentration supports exactly the rate you imposed. Feed more and the extra goes into cells, not into leftover substrate.</p>
+
+  <figure class="figure">
+    <img src="assets/guide/chemostat-light.svg" loading="lazy" alt="Two panels against dilution rate. Biomass falls gently and then collapses at the washout rate. Substrate left in the vessel sits near zero and then rises steeply at the same rate." width="700" height="467">
+    <figcaption>Biomass falls gently and then collapses; the substrate sits on the floor and then runs away. Both happen at the washout rate, where the pump outruns the fastest the cells can divide.</figcaption>
+  </figure>
+
+  <p>At a dilution rate of 0.2 per hour, feeding 2 g/L and feeding 10 g/L both leave 3.33 mg/L in the vessel. The feed sets the biomass, from 899 to 4499 mg/L. Only the dilution rate moves the residual.</p>
+
+  <p>Back in serial transfer the trap is the bottleneck. A harsh transfer throws away most of the variation the population has generated, and variation is what adaptation runs on.</p>
+
+  <figure class="figure">
+    <img src="assets/guide/transfer-light.svg" loading="lazy" alt="Rate of adaptation against the dilution factor on a logarithmic axis, as a percentage of the best achievable. It peaks at a 1 in 5 transfer, reads 33 percent at 1 in 100 and 7 percent at 1 in 1000." width="700" height="332">
+    <figcaption>On a fixed daily schedule, a 1:5 transfer adapts fastest. The 1:1000 transfer that sounds thorough runs at 7% of that rate.</figcaption>
+  </figure>
+
   <p class="actions"><a href="chemostat.html#mu=0.5&amp;ks=5&amp;yield=0.45&amp;feed=2000&amp;d=0.2&amp;volume=500&amp;fold=100&amp;cycle=24">Open the chemostat example</a> &middot; <a href="transfer.html">Open serial transfer</a> &middot; <a href="https://github.com/correa-gallego/culture-budget/blob/main/docs/theory/04-chemostat.md">The derivation</a></p>
 </div>
 
 <div class="subpanel guide" id="counting">
   <h3>8. How do I count what happened?</h3>
-  <p>You plate a dilution, incubate, and count colonies.</p>
-  <p><b>A count is a sample, and a small sample is a wide interval.</b> The familiar rule that a countable plate holds between 30 and 300 colonies is not arbitrary; it is what the arithmetic of counting looks like:</p>
-  <table class="results">
-    <thead><tr><th>Colonies counted</th><th>Interval on the estimate</th></tr></thead>
-    <tbody>
-      <tr><td>15</td><td>&plusmn;54.5%</td></tr>
-      <tr><td>50</td><td>&plusmn;28.8%</td></tr>
-      <tr><td>300</td><td>&plusmn;11.5%</td></tr>
-    </tbody>
-  </table>
-  <p>Fifty colonies carries an error near 30% before any pipetting error is added, which is worth knowing before you compare two treatments that differ by 20%.</p>
-  <p>Optical density is faster and is not a count. It is a measure of how much light a suspension scatters, and turning it into cells needs a calibration made on your instrument with your organism. This project will not supply a conversion factor, because it would be a statement about somebody else's spectrophotometer.</p>
+
+  <p>Two ways, and they measure different things. <b>A plate count</b> dilutes the culture, spreads a known volume, and counts the colonies that grow: each one came from a cell that was alive and able to divide. <b>Optical density</b> measures how much light the suspension scatters, which rises with the material in the way whether or not it is alive.</p>
+
+  <p><b>A count is a sample, and a small sample is a wide interval.</b> Colonies land on a plate by chance, so the count follows a Poisson distribution, whose relative error falls as one over the square root of the count. That is the whole of the familiar thirty-to-three-hundred rule: it is arithmetic, not custom.</p>
+
+  <figure class="figure">
+    <img src="assets/guide/counting-light.svg" loading="lazy" alt="The interval on a plate count against the colonies counted. It falls steeply from above 70 percent at a few colonies to about 35 percent at thirty, then flattens to about 11 percent at three hundred, with the countable band shaded." width="700" height="332">
+    <figcaption>Below about thirty colonies the interval is wider than most effects anyone is looking for; above about three hundred they start to merge and be miscounted. The band is where the arithmetic and the eye agree.</figcaption>
+  </figure>
+
+  <p>Fifty colonies carries an error near 30% before any pipetting error is added, which is worth knowing before comparing two treatments that differ by 20%.</p>
+
+  <p>When a count is too low to be reliable, the <b>most probable number</b> method uses a different signal: how many of several replicate tubes show any growth at all, across a dilution series. The calculator solves that by maximum likelihood and reports the interval, which for this method is always wide.</p>
+
+  <p>Optical density is faster and is not a count. Turning it into cells needs a calibration made on your instrument with your organism, because the relationship depends on cell size, shape and the geometry of the photometer. This project will fit your calibration and report its interval, and it will not supply a conversion factor, because that would be a statement about somebody else's spectrophotometer.</p>
+
   <p class="actions"><a href="counting.html#colonies=50&amp;plated=0.1&amp;fold=10000&amp;levels=10_3_3*1_3_2*0.1_3_1&amp;calibration=0.05%094.0e7%0A0.10%097.8e7%0A0.20%091.52e8%0A0.40%092.88e8%0A0.80%095.12e8&amp;model=quadratic&amp;reading=0.35">Open this example</a></p>
 </div>
 
 <div class="subpanel guide" id="report">
   <h3>9. What do I write down?</h3>
-  <p>The experiment is done. Somebody else should be able to run it again.</p>
-  <p><b>Most of what makes a growth experiment reproducible is not in the methods section.</b> There is a published minimum information standard for bench-scale bacterial growth with nine categories, and no single calculator on this site fills more than two of them. Together they fill more, which is what the record page is for: it gathers results from several calculators into one experiment, checks them against the nine, and tells you which categories are still empty.</p>
+
+  <p>The experiment is done. Somebody else, including you in two years, should be able to run it again and get the same answer.</p>
+
+  <p><b>Most of what makes a growth experiment reproducible is not in the methods section.</b> There is a published minimum information standard for bench-scale bacterial growth with nine categories: what was in the medium, its properties, the shape of the vessel, how it was shaken, the time, the environment, selective agents, the inoculum and inducers. Together they are what a reader needs and what a methods paragraph rarely gives.</p>
+
+  <p>No single calculator on this site fills more than two of the nine. Together they fill more, which is what the record page is for: it gathers results from several calculators into one experiment, checks them against the nine, and tells you which categories are still empty, so the gaps are visible before the experiment rather than after the review.</p>
+
   <p>It also says where two of your results disagree about the same quantity, and, just as usefully, where two cannot be compared at all because they are in different units.</p>
+
   <p class="actions"><a href="record.html">Open the record</a></p>
 </div>
 
 <div class="subpanel guide" id="closing">
   <h3>What all nine have in common</h3>
-  <p>None of these is an error of arithmetic. Every one is a quantity that moved while somebody was holding a different one still: the carbon that came with water of hydration, the potassium that came with the phosphate, the pKa that was measured somewhere your medium is not, the position on the plate that evaporated faster.</p>
-  <p>That is the whole argument of these calculators, and the reason they report what they cannot compute as well as what they can. Where a quantity cannot be worked out honestly, such as the final pH of a medium after growth, or cells from an optical density without your own calibration, the page says so and gives no number.</p>
-  <p>Every figure on this page came from the calculators themselves and is checked by the test suite, so if one of them is ever wrong here, the tests fail before you read it.</p>
+
+  <p>None of these is an error of arithmetic. Every one is a quantity that moved while somebody was holding a different one still: the carbon that came with water of hydration, the potassium that came with the phosphate, the pKa that was measured somewhere your medium is not, the position on the plate that evaporated faster, the variation a bottleneck threw away.</p>
+
+  <p>That is the argument of these calculators, and the reason they report what they cannot compute as well as what they can. Where a quantity cannot be worked out honestly, such as the final pH of a medium after growth, or cells from an optical density without your own calibration, the page says so and gives no number. Where the published literature disagrees, it says that too, rather than picking the convenient value.</p>
+
+  <p>Every figure on this page is drawn from the same engine the calculators run on, and every number in the text is read back out of this page by the test suite and checked against that engine. If one of them is ever wrong here, the tests fail before you read it.</p>
+
   <p class="actions"><a href="index.html">All the calculators</a> &middot; <a href="https://github.com/correa-gallego/culture-budget/tree/main/docs/theory">Every derivation</a></p>
 </div>
 

@@ -77,8 +77,8 @@ describe('every figure the guide quotes', () => {
     const tabulated = bufferRecipe(compound('citric-acid'), 6.4, 50, {
       ionicStrengthMolPerL: 0,
     });
-    assert.ok(states(`${tabulated.acidMmolPerL.toFixed(1)} mmol/L acid`), 'uncorrected');
-    assert.ok(states(`${corrected.acidMmolPerL.toFixed(1)} mmol/L acid`), 'corrected');
+    assert.ok(states(`${tabulated.acidMmolPerL.toFixed(1)} mmol/L`), 'uncorrected');
+    assert.ok(states(`${corrected.acidMmolPerL.toFixed(1)} mmol/L`), 'corrected');
     const ratio = tabulated.acidMmolPerL / corrected.acidMmolPerL;
     assert.ok(states(`${ratio.toFixed(2)} times as much acid`), `the ratio was ${ratio}`);
   });
@@ -107,22 +107,46 @@ describe('every figure the guide quotes', () => {
       high.residualSubstrate!.toFixed(2),
       'the residual must not move with the feed',
     );
-    assert.ok(states(`${low.residualSubstrate!.toFixed(2)} mg/L of substrate`), 'the residual');
+    assert.ok(states(`${low.residualSubstrate!.toFixed(2)} mg/L in the vessel`), 'the residual');
     assert.ok(
       states(`from ${low.biomass!.toFixed(0)} to ${high.biomass!.toFixed(0)} mg/L`),
       'the biomass',
     );
   });
 
-  test('step 8: why a countable plate holds between 30 and 300', () => {
-    for (const colonies of [15, 50, 300]) {
-      const count = plateCount({ colonies, volumeMl: 0.1, dilutionFactor: 1e4 });
-      const halfWidth =
-        (100 * (count.interval.high - count.interval.low)) / 2 / count.cfuPerMl;
-      assert.ok(
-        states(`&plusmn;${halfWidth.toFixed(1)}%`),
-        `${colonies} colonies is ${halfWidth.toFixed(1)}%`,
+  // The counting section states one figure in words and leaves the rest
+  // to its drawing, so the claim to check is the rounded one it makes.
+  test('step 8: the error near thirty percent at fifty colonies', () => {
+    const count = plateCount({ colonies: 50, volumeMl: 0.1, dilutionFactor: 1e4 });
+    const halfWidth =
+      (100 * (count.interval.high - count.interval.low)) / 2 / count.cfuPerMl;
+    assert.ok(
+      Math.abs(halfWidth - 30) < 3,
+      `the page says near 30% and the engine says ${halfWidth.toFixed(1)}%`,
+    );
+    assert.ok(states('error near 30%'), 'the wording');
+    // And the band the figure shades has to be the one the text names.
+    assert.ok(states('thirty-to-three-hundred rule'));
+  });
+
+  // The figures are the reason this page exists in the form it does, and
+  // a figure that failed to draw leaves no trace in the HTML.
+  test('every figure it shows was drawn by the pipeline', () => {
+    const sources = [...page.matchAll(/src="(assets\/[^"]+\.svg)"/g)].map((m) => m[1]);
+    assert.ok(sources.length >= 7, `found ${sources.length} figures`);
+    for (const source of new Set(sources)) {
+      assert.doesNotThrow(
+        () => readFileSync(fileURLToPath(new URL(`../web/${source}`, import.meta.url))),
+        `${source} is referenced but was never drawn`,
       );
+    }
+    // Each one needs a caption and alternative text, because a figure
+    // that only works for people who can see it is half a figure.
+    const figures = [...page.matchAll(/<figure[\s\S]*?<\/figure>/g)].map((m) => m[0]);
+    assert.equal(figures.length, 7);
+    for (const figure of figures) {
+      assert.ok(/<figcaption>/.test(figure), 'a figure without a caption');
+      assert.ok(/alt="[^"]{40,}"/.test(figure), 'a figure without real alt text');
     }
   });
 });

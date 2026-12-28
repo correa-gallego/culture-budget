@@ -18,8 +18,11 @@ import {
   equalise,
   maximumProductivity,
   bufferComposition,
+  detectableEffect,
   optimalDilutionFixedCycle,
+  plateCount,
   plateLayout,
+  relativeAdaptationRate,
   steadyState,
   type Basis,
 } from '../src/index.ts';
@@ -121,6 +124,78 @@ const bufferCurve = Array.from({ length: 81 }, (_, index) => {
   ];
 });
 
+// --- Three curves the guide draws and nothing else uses ------------------
+
+/**
+ * What a given number of replicates can detect, against the spread
+ * between those replicates. Three spreads, because the guide's point is
+ * that the answer is useless without a measured one: the curves are far
+ * apart and a reader who guesses lands on the wrong one.
+ */
+const replicates = [0.05, 0.1, 0.2].map((coefficientOfVariation) => ({
+  coefficientOfVariation,
+  points: Array.from({ length: 11 }, (_, index) => {
+    const n = index + 2;
+    return [
+      n,
+      100 *
+        detectableEffect({
+          replicates: n,
+          coefficientOfVariation,
+          power: 0.8,
+          alpha: 0.05,
+          comparisons: 1,
+        }),
+    ];
+  }),
+}));
+
+/**
+ * The width of a plate count's interval against the colonies counted.
+ * The familiar thirty-to-three-hundred rule is this curve's flat part,
+ * and drawing it is the only way to show that the rule is arithmetic
+ * rather than custom.
+ */
+const counting = Array.from({ length: 60 }, (_, index) => {
+  const colonies = index === 0 ? 1 : index * 7;
+  const count = plateCount({ colonies, volumeMl: 0.1, dilutionFactor: 1e4 });
+  return [
+    colonies,
+    (100 * (count.interval.high - count.interval.low)) / 2 / count.cfuPerMl,
+  ];
+});
+
+/**
+ * Rate of adaptation against the dilution factor, at a fixed cycle
+ * length, as a share of the best achievable. The optimum near 1:5 and
+ * the long decline past it are the whole argument of that page.
+ */
+const transferCurve = Array.from({ length: 152 }, (_, index) => {
+  const fold = 1.2 * 1.05 ** index;
+  return [fold, relativeAdaptationRate(fold, 'fixed-cycle')];
+});
+const transferBest = relativeAdaptationRate(
+  optimalDilutionFixedCycle(),
+  'fixed-cycle',
+);
+
+/**
+ * The same pair of curves for citrate, which is the buffer the guide
+ * works through. Acetate's peak barely moves, so the glyph's curve
+ * understates the correction; citrate's third dissociation moves it
+ * far enough to see from across a room.
+ */
+const citrateCurve = Array.from({ length: 101 }, (_, index) => {
+  const pH = 2 + index * 0.06;
+  return [
+    pH,
+    bufferComposition(compound('citric-acid'), pH, 50).capacityMmolPerLPerPh,
+    bufferComposition(compound('citric-acid'), pH, 50, {
+      ionicStrengthMolPerL: 0.15,
+    }).capacityMmolPerLPerPh,
+  ];
+});
+
 const data = {
   carbons: Object.fromEntries(
     ['glucose', 'glycerol', 'ethanol'].map((id) => [id, compound(id).carbons]),
@@ -128,7 +203,16 @@ const data = {
   sameMass: recipe('mass'),
   sameCarbon: recipe('carbon'),
   limiting,
-  transfer: { fold: optimalDilutionFixedCycle() },
+  transfer: {
+    fold: optimalDilutionFixedCycle(),
+    curve: transferCurve.map(([fold, rate]) => [fold, (100 * rate) / transferBest]),
+    marks: [100, 1000].map((fold) => [
+      fold,
+      (100 * relativeAdaptationRate(fold, 'fixed-cycle')) / transferBest,
+    ]),
+  },
+  replicates,
+  counting,
   design: {
     rows: 6,
     columns: 8,
@@ -137,6 +221,7 @@ const data = {
   buffers: {
     curve: bufferCurve,
     pKa: 4.76,
+    citrate: citrateCurve,
   },
   chemostat: {
     curve: chemostat,

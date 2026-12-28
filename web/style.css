@@ -878,6 +878,10 @@ p.card-sign { margin-top: 0.4rem; padding-top: 1.4rem; border-top: 1px solid var
 .guide .actions { margin-top: 1.3rem; font-size: 0.88rem; }
 .guide h3 { margin-bottom: 0.9rem; }
 .guide table.results { margin-block: 1.2rem; }
+/* The figures are drawn at a fixed size and have to come down with the
+   column on a narrow screen. */
+.guide .figure img { display: block; width: 100%; max-width: 46rem; height: auto; }
+.guide .figure { margin: 1.8rem 0 2rem; }
 .colophon em { color: var(--ink); font-style: normal; }
 @media (max-width: 900px) { .colophon { margin-left: 0; } }
 
