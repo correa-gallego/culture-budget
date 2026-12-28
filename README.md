@@ -59,6 +59,16 @@ sodium and six times the osmolality of the glucose treatment, and neither appear
 
 culture-budget computes those consequences before the medium is made.
 
+## Where to start
+
+**[Before you make the medium](https://correa-gallego.github.io/culture-budget/guide.html)**
+walks through the nine decisions you make before you inoculate, in the order you make them, and
+what each one changes while you are not looking: that equal mass is not equal carbon, that the
+nutrient meant to limit growth may not be the one that runs out, that the pKa in the table is not
+the pKa in your medium, that triplicate detects a 31% difference and nothing smaller. Each step
+ends with a link that opens the calculator with that example already in it. Every figure in it is
+checked against the engine by the test suite.
+
 ## The calculators
 
 <table>
