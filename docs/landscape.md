@@ -179,9 +179,23 @@ data to model. Both are worth having; they are not the same tool.
 A search for an open-source buffer calculator that corrects the pKa for
 ionic strength and is meant for culture media found none.
 
-- The University of Liverpool's buffer tool does make Debye-Huckel
-  corrections, and also corrects for temperature, but it is a hosted web
-  tool of unconfirmed license.
+- **phbuffers.org**, by Prof. Robert J. Beynon, free and ad-free since
+  1996 and now past 1.3 million visits, states that it "makes
+  Debye-Huckel corrections for the effect of ionic strength on pKa" and
+  corrects for temperature as well. It is a hosted web tool of
+  unconfirmed license rather than open source. For a buffer on its own it
+  is the better tool, and it is older than this project by thirty years.
+  Its own description says it covers *monoprotic* buffers, listing
+  phosphate as three separate entries by pKa, which is where this
+  project's polyprotic proton balance differs; and being a biochemistry
+  tool rather than a media one, it does not report what the buffer adds
+  to a culture.
+
+  **This entry had to be corrected on 28 December 2026.** It was recorded
+  accurately here, and then the README compressed it into the claim that
+  no free tool makes the correction. That was false, and it was published
+  for three days. The research was right and the summary of it was not,
+  which is the failure mode this whole document exists to catch.
 - **Moldraw** and **ConductScience** offer the same corrections
   commercially; Moldraw states that it uses the Davies equation.
 - **Aqion** is a water-chemistry calculator built on the solver from
