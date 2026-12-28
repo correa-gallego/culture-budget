@@ -44,9 +44,60 @@ chloride counted as a non-electrolyte and ammonium sulfate was reported at
 a third of its osmolality.
 
 **What the rule still gets wrong**, listed rather than hidden, and kept as
-tests so that fixing either is deliberate: ammonium nitrate, where half the
-nitrogen sits in the anion, and ammonium salts of organic acids such as
-ammonium acetate. Both come back one particle low.
+tests so that fixing it is deliberate: ammonium nitrate, where half the
+nitrogen sits in the anion and the hydrogen count no longer reaches four
+per nitrogen; ammonium salts of organic acids, such as ammonium acetate,
+where the carbon makes the ammonium test stand down, correctly, because
+once carbon is present nothing separates ammonium from an amine; and Tris
+hydrochloride, whose cation is an organic one that no atom count reaches.
+All three come back one particle low **from the atoms**.
+
+All three are in the library, and none of them reports a low figure,
+because none of them is read from the atoms. Each declares its ions, the
+same way the trace metals below do. The rule above is what `particleCount`
+can do unaided; it is not the last word, and a compound whose speciation
+the rule cannot reach is expected to say what it dissolves into rather
+than to be left out.
+
+### The transition metals, and how they are handled
+
+`particleCount` reads Na, K, Li, Mg, Ca and ammonium, and nothing else.
+Iron, manganese, zinc, copper, cobalt and nickel are in none of those, so
+every trace-metal salt would dissolve to **one** particle: FeSO₄·7H₂O as
+one rather than two, FeCl₃·6H₂O as one rather than four. That is the same
+class of error as the calcium chloride and ammonium sulfate bugs above,
+and when the trace metals were added to the library in December 2026 it
+would have arrived with them, silently, eleven times over.
+
+They are not read from the atoms. **Each declares its ions**, in the
+`ions` field the compound schema already had for exactly this, and the
+declaration is checked against the formula's charge when the library
+loads: a declaration that does not balance throws rather than being used.
+The declaration now sets the dissolved-particle count as well as the
+ionic strength, which it did not before; previously a compound could
+declare its ions, contribute the right ionic strength from them, and
+still report an osmolality computed from the atom counts that the
+declaration existed because nothing could read.
+
+An **empty** declaration is not the same as none. Urea declares no ions,
+which is how it says it carries no ionic strength, and it is still one
+dissolved particle; so an empty list falls through to the formula rather
+than reporting zero.
+
+Why declare rather than extend the cation list: manganese, zinc, cobalt
+and nickel are unambiguously divalent and could be added to it, but iron
+and copper are not. FeSO₄ and Fe₂(SO₄)₃ are both iron sulfates, and the
+symbol alone does not say which oxidation state is in the jar. That is
+the same ambiguity this project already refuses to guess at for the
+degree of reduction, and refusing it in one place and guessing in the
+other would be incoherent. Electroneutrality against the anion would
+settle it for a simple salt, and that is a change worth making one day;
+until then the honest route is the one the schema already provided.
+
+The magnitude, so the decision is not mistaken for a large one: trace
+metals are used at micromolar concentrations, so a missing particle is a
+few hundredths of a milliosmole against a medium of three hundred. The
+error was never going to be visible. It was going to be wrong.
 
 Water of hydration contributes nothing. It becomes part of the solvent, so
 sodium acetate trihydrate and the anhydrous salt give the same osmolality at

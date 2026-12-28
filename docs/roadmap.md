@@ -44,6 +44,16 @@ are not plain facts marked as what they are.
   composition closed the gap, with potassium and magnesium, so a standard
   yeast minimal medium can be budgeted. It sits 0.3% from potassium
   limitation, which is the kind of thing nobody notices by eye.
+- **The compound library covers a bench.** 38 compounds became 124 on
+  28 December 2026: carbon sources beyond the sugars, the nitrogen
+  sources, the phosphate and sulfate salts, the calcium and magnesium
+  chlorides, the trace metals, chelators, the twenty amino acids, and six
+  antibiotics whose formula can be given honestly. Every formula was
+  checked twice, once against an independent arithmetic of the molar mass
+  and once against PubChem, and every entry carries its Spanish name.
+  Almost all of them store nothing but a formula, so they cost no
+  provenance and work in every calculator immediately; two stored pKa
+  values were added and both earned a source record.
 - **Energy normalization is implemented.** Heijnen and van Dijken 1992 was
   obtained and read; equation (1) reproduces their Table VE with a mean
   absolute log error of 0.25 against a paper that states 30% error. The
@@ -105,21 +115,26 @@ a working toggle. The page chrome, headings and provenance text are English
 only. Finishing it is mechanical but doubles the editing cost of every
 future wording change, so it waits until the wording settles.
 
-**Nothing is published.** No repository, no DOI, no hosting. This is the
-only item on this list that is a decision rather than work.
+**No DOI.** The repository is at `correa-gallego/culture-budget` and the
+site is live at `correa-gallego.github.io/culture-budget`, built and
+published by [`.github/workflows/pages.yml`](../.github/workflows/pages.yml)
+on every push to `main`, with the checks ahead of the build so a change
+that breaks a number cannot reach the site. What is left of this item is
+the DOI.
+
+This entry read **“Nothing is published. No repository, no DOI, no
+hosting”** until 28 December 2026, by which time all three but the DOI
+had been done. A roadmap that describes the project as unpublished while
+the project is published is the same failure as a stale figure in prose,
+and the audit that found it was looking for exactly that.
 
 ## Next
 
-1. **Hosting, and the URL it implies.** The visual identity is that of
-   correagallego.com and the pages carry no inline script, so they run under
-   that site's content security policy as they are. The open question is
-   whether the calculators live at a subdomain of that site or under the
-   GitHub profile; the repository is `correa-gallego/culture-budget` either
-   way, and the footer already links to it. Publishing needs a workflow that
-   builds and deploys, because `dist/` is generated and not committed.
-2. **A Zenodo DOI**, so it can be cited. This is why the name had to be
-   settled first.
-3. **Per-pipette accuracy** rather than a single floor, if ISO 8655 can be
+1. **A Zenodo DOI**, so it can be cited. This is why the name had to be
+   settled first, and it is now the only thing between this and being
+   citable: the hosting question that stood here is answered, under the
+   GitHub profile rather than a subdomain of correagallego.com.
+2. **Per-pipette accuracy** rather than a single floor, if ISO 8655 can be
    obtained. The question becomes how accurate this transfer is on the
    pipette you own, which is the question people actually have.
 

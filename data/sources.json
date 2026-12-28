@@ -383,6 +383,18 @@
       ],
       "note": "Read in full. The nine categories and their required or optional marking are transcribed from the paper's Table 2, which gives the checklist with the authors' own centerpoint conditions as the worked example: media components (required), media properties (optional), container geometry (required), container shaking (required), time (required), environment (required), selective agents (optional), inoculum (required), inducers (optional). The paper says the categories are optional where they can be derived from other categories or do not apply. The standard is empirical rather than a committee list: the authors ran factorial experiments over twenty-two factors on engineered E. coli and kept the ones whose effects on growth and productivity were reproducible. Crossref confirms the bibliographic record, which an earlier draft of this module got wrong by attributing the paper to different authors in a different journal from memory.",
       "issue": "The paper presents MIEO as version 0.1 and explicitly invites the community to develop it, so this is a draft standard rather than a settled one. It was also derived from engineered Escherichia coli in bench-scale culture, and the authors do not claim it transfers unchanged to other organisms or scales. The items under each category here are a condensation of their example table rather than a normative list, and the module says so."
+    },
+    {
+      "id": "pka-phosphoric-tris",
+      "status": "verified",
+      "verifiedBy": "source",
+      "citation": "Thermodynamic acid dissociation constants as abstracted in PubChem: phosphoric acid, pK1 2.15, pK2 7.09, pK3 12.32, from O'Neil MJ (ed.), The Merck Index, 14th edition, Merck and Co., 2006, p. 1266; tris(hydroxymethyl)aminomethane, pKa 8.07, from Perrin DD, Dissociation Constants of Organic Bases in Aqueous Solution, IUPAC Chemical Data Series Supplement, Butterworths, 1972.",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1004",
+      "covers": [
+        "data/compounds.json pKa for phosphoric acid and Tris"
+      ],
+      "note": "Read from PubChem's dissociation-constant records on 28 December 2026, by the same route and to the same standard as pka-aggregated, and the formulas and molar masses of both compounds were confirmed against PubChem at the same time. Phosphoric acid's pK2 is 7.09 and NOT the 7.2 that is quoted everywhere, which matters here more than anywhere: 7.2 is an apparent value at finite ionic strength and the stored set has to be thermodynamic, because solution.ts corrects it to an apparent value itself and would otherwise correct an already-corrected figure. Tris is a cationic acid, so it declares acidCharge 1 and its correction runs upward; the audit refuses a stored pKa above 7 that does not say which way it runs, which is what forced the declaration.",
+      "issue": "Both are compilations abstracted by PubChem rather than measurements read in the original, which is the same weakness pka-aggregated records. The temperatures are not stated for either in the abstracted record, and the module does not correct for temperature in any case. PubChem holds no dissociation constant at all for HEPES, MOPS or MES, which is why those three are in the library with no pKa and offer no buffer recipe rather than carrying a figure from memory."
     }
   ]
 }

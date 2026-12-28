@@ -261,6 +261,23 @@ for (const compound of library.compounds.values()) {
     }
   }
 
+  // The hydrate tag is what a picker filters on, so a hydrate without it
+  // is invisible to anyone looking for one. It is derivable from the
+  // formula, which makes a disagreement between the two a plain error
+  // rather than a judgement. Monosodium glutamate monohydrate carried the
+  // hydration and not the tag until 28 December 2026.
+  const tagged = (spec.tags ?? []).includes('hydrate');
+  if (tagged !== compound.formula.hydration > 0) {
+    problems.push(
+      tagged
+        ? `"${spec.id}" is tagged a hydrate but its formula ` +
+            `"${spec.formula}" carries no water.`
+        : `"${spec.id}" has ${compound.formula.hydration} water(s) of ` +
+            `hydration and is not tagged "hydrate", so a picker filtering ` +
+            `for hydrates will not show it.`,
+    );
+  }
+
   const density = spec.liquidDensity;
   if (density !== undefined) {
     if (!(density.gPerMl > 0.4 && density.gPerMl < 3)) {
