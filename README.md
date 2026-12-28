@@ -96,7 +96,7 @@ culture-budget computes those consequences before the medium is made.
   </tr>
   <tr>
     <td width="88" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/glyphs/lookup-dark.svg"><img src="docs/images/glyphs/lookup-light.svg" alt="" width="56"></picture></td>
-    <td><b>Lookup</b><br>Any compound, not only the thirty-eight in the library. What follows from its formula is computed and checked against PubChem, and what does not follow from a formula is reported as missing. It is the one page that talks to the internet.</td>
+    <td><b>Lookup</b><br>Any compound, not only the 124 in the library. What follows from its formula is computed and checked against PubChem, and what does not follow from a formula is reported as missing. It is the one page that talks to the internet.</td>
   </tr>
   <tr>
     <td width="88" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/glyphs/record-dark.svg"><img src="docs/images/glyphs/record-light.svg" alt="" width="56"></picture></td>
@@ -165,7 +165,7 @@ plate layout.
 
 ## More on three of them
 
-**[Lookup](web/lookup.html)** lifts the ceiling of thirty-eight compounds.
+**[Lookup](web/lookup.html)** lifts the ceiling of 124 compounds.
 Molar mass, anhydrous molar mass, carbon content, degree of reduction and
 osmotic particles are computed for any compound at all, because they follow
 from the formula by arithmetic; the result is cross-checked against PubChem,
@@ -215,8 +215,8 @@ where two of your results give different values for the same quantity.
 
 Everything that follows from a chemical formula is derived and never stored, so a typo surfaces as
 an implausible molar mass and not as a silent error. Everything else has a record in
-[`data/sources.json`](data/sources.json) with its status. At present 30 of 31 checkable sources are
-verified, 1 is an open question that the literature itself does not settle, and none of the 38
+[`data/sources.json`](data/sources.json) with its status. At present 31 of 32 checkable sources are
+verified, 1 is an open question that the literature itself does not settle, and none of the 124
 compounds carries a claim without a source. One further entry is this project's own convention
 rather than a figure taken from anywhere, and the audit counts it apart from the gaps instead of
 among them, because calling a choice a choice is a truer claim than calling it unverified. The pages
@@ -231,7 +231,7 @@ A source counts as verified by one of three routes, and its record says which.
 
 | Route | Sources | What it means |
 | :--- | :---: | :--- |
-| Reading | 23 | Someone opened the cited document and checked the figure against it |
+| Reading | 24 | Someone opened the cited document and checked the figure against it |
 | Rederivation | 3 | A test reproduces the result from first principles, from a stated convention or by an independent route |
 | External example | 4 | The code reproduces figures computed elsewhere, such as the standard three-tube MPN table |
 

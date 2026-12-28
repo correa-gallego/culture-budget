@@ -299,35 +299,74 @@ describe('the counts the README states about provenance', () => {
     assert.equal(Number(prose![2]), checkable, 'checkable');
   });
 
-  test('and the compound count the README quotes in words', () => {
-    // "thirty-eight in the library" appears twice and the library is the
-    // thing that changes, so the words have to follow it.
-    const WORDS: Readonly<Record<number, string>> = {
-      38: 'thirty-eight',
-      39: 'thirty-nine',
-      40: 'forty',
-      50: 'fifty',
-      60: 'sixty',
-      70: 'seventy',
-      75: 'seventy-five',
-      80: 'eighty',
-      90: 'ninety',
-      100: 'one hundred',
-    };
+  test('every page that states the library size states the right one', () => {
+    // The README said "thirty-eight" in two places, and the home page and
+    // the Lookup page each said it too. The library is the thing that
+    // changes, so all four have to follow it, and a number spelled out in
+    // words is the easiest kind to leave behind.
+    //
+    // Only an actual number counts as a statement of the size. Both of
+    // Lookup's meta descriptions say "not only the ones in the library",
+    // which commits to no figure and is the right way to write a sentence
+    // that nobody will remember to update.
     const parsed = JSON.parse(
       readFileSync(here('../data/compounds.json'), 'utf8'),
     ) as { compounds: unknown[] };
-    const count = parsed.compounds.length;
-    const word = WORDS[count];
+    const count = String(parsed.compounds.length);
+
+    /** Number words this project has used for the library size. */
+    const SPELLED = new Set([
+      'twenty',
+      'thirty',
+      'thirty-eight',
+      'thirty-nine',
+      'forty',
+      'fifty',
+      'sixty',
+      'seventy',
+      'eighty',
+      'ninety',
+      'hundred',
+    ]);
+
+    const phrases = [
+      /not only the ([\w-]+) in the library/g,
+      /lifts the ceiling of ([\w-]+) compounds/g,
+      /none of the ([\w-]+)\s+compounds carries a claim/g,
+      /other pages work from ([\w-]+) compounds/g,
+    ];
+    const sources: ReadonlyArray<readonly [string, string]> = [
+      ['README.md', readme()],
+      ['web/index.html', readFileSync(here('../web/index.html'), 'utf8')],
+      ['web/lookup.html', readFileSync(here('../web/lookup.html'), 'utf8')],
+    ];
+    let stated = 0;
+    for (const [where, text] of sources) {
+      const flat = text.replace(/\s+/g, ' ');
+      for (const phrase of phrases) {
+        for (const match of flat.matchAll(phrase)) {
+          const said = match[1];
+          if (/^\d+$/.test(said)) {
+            stated += 1;
+            assert.equal(
+              said,
+              count,
+              `${where} says "${said}" where the library holds ${count}`,
+            );
+          } else {
+            // A word is only a problem when it is a number.
+            assert.ok(
+              !SPELLED.has(said.toLowerCase()),
+              `${where} spells the library size as "${said}"; it holds ` +
+                `${count}, and a spelled-out count goes stale unnoticed`,
+            );
+          }
+        }
+      }
+    }
     assert.ok(
-      word !== undefined,
-      `the library holds ${count} compounds and this test has no word for ` +
-        `that; add one, then update the README`,
-    );
-    assert.ok(
-      readme().includes(word),
-      `the library holds ${count} compounds, so the README should say ` +
-        `"${word}" and does not`,
+      stated >= 3,
+      `expected the library size to be stated somewhere; found ${stated}`,
     );
   });
 });

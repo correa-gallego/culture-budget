@@ -1,7 +1,7 @@
 /**
  * Anything that is not in the library.
  *
- * Every other page works from the thirty-eight compounds this project
+ * Every other page works from the compounds this project
  * carries, each with a source for every stored property. That is the
  * right default and it is also a ceiling: a medium with a compound
  * nobody here thought of cannot be analyzed at all.

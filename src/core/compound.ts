@@ -109,7 +109,10 @@ export interface Compound {
   readonly carbonMassFraction: number;
   /** Electron equivalents per carbon; `null` if ambiguous. */
   readonly gamma: number | null;
-  /** Dissolved particles per formula unit. */
+  /**
+   * Dissolved particles per formula unit: the declared speciation's ion
+   * count where one is declared, and otherwise what the atoms imply.
+   */
   readonly particles: number;
   /** Purity as a fraction, 1 when unstated. */
   readonly purity: number;
@@ -144,6 +147,29 @@ export function buildCompound(spec: CompoundSpec): Compound {
     }
   }
 
+  // A declared speciation is authoritative for the dissolved-particle
+  // count as well as for the ionic strength. Without this, a compound
+  // could declare its ions, have them validated against the formula's
+  // charge, contribute the right ionic strength, and still report an
+  // osmolality computed from the atom counts that the declaration exists
+  // precisely because nothing can read.
+  //
+  // That is the case for every transition-metal salt in the library.
+  // `particleCount` counts Na, K, Li, Mg, Ca and ammonium; iron,
+  // manganese, zinc, copper, cobalt and nickel are in none of those, so
+  // FeSO4*7H2O came back as one particle rather than two and nothing
+  // anywhere said so. The same class of error had already been found
+  // twice, in calcium chloride and in ammonium sulfate.
+  //
+  // An EMPTY declaration is not the same as none: it says the compound
+  // releases no ions at all, which is how urea states that it carries no
+  // ionic strength. Urea is still one dissolved particle, so an empty
+  // list falls through to the formula rather than reporting zero.
+  const declaredParticles =
+    spec.ions !== undefined && spec.ions.length > 0
+      ? spec.ions.reduce((sum, ion) => sum + ion.count, 0)
+      : null;
+
   return Object.freeze({
     spec,
     formula,
@@ -151,7 +177,7 @@ export function buildCompound(spec: CompoundSpec): Compound {
     carbons: carbonCount(formula),
     carbonMassFraction: carbonMassFraction(formula) * purity,
     gamma: degreeOfReduction(formula),
-    particles: particleCount(formula),
+    particles: declaredParticles ?? particleCount(formula),
     purity,
     isLiquid: spec.liquidDensity !== undefined,
   });
