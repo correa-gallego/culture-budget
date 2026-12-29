@@ -125,15 +125,16 @@ def buffers(theme):
     note(
         ax,
         "the constant from the table",
-        (xs[peak_plain], plain[peak_plain] * 1.015),
-        (xs[peak_plain] + 0.45, plain[peak_plain] * 1.19),
+        (xs[peak_plain], plain[peak_plain] * 1.02),
+        (xs[peak_plain] + 1.5, plain[peak_plain] * 1.24),
         theme,
     )
+    left = min(range(len(xs)), key=lambda i: abs(xs[i] - 2.9))
     note(
         ax,
         "in a medium at\nI = 0.15 mol/L",
-        (xs[peak_fixed] - 0.42, fixed[peak_fixed] * 0.60),
-        (2.32, plain[peak_plain] * 0.30),
+        (xs[left], fixed[left]),
+        (2.3, plain[peak_plain] * 1.22),
         theme,
         color=theme["own"],
     )
@@ -143,10 +144,9 @@ def buffers(theme):
     note(
         ax,
         f"at pH 7 the table\npromises {plain[seven]:.0f}, the\nmedium gives {fixed[seven]:.0f}",
-        (6.95, (plain[seven] + fixed[seven]) / 2),
-        (6.5, plain[peak_plain] * 0.52),
+        (6.95, fixed[seven]),
+        (3.55, plain[peak_plain] * 0.33),
         theme,
-        ha="right",
     )
     return fig
 

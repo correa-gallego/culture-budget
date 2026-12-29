@@ -1121,13 +1121,13 @@ L 414.72 154.440293
 " clip-path="url(#pa99a7b4c75)" style="fill: none; stroke: #1e1e1e; stroke-width: 1.5; stroke-linecap: square"/>
    </g>
    <g id="patch_5">
-    <path d="M 263.19114 43.676733 
-Q 239.668432 48.691903 216.145723 53.707074 
+    <path d="M 314.559891 38.204531 
+Q 265.370125 45.772156 216.18036 53.339781 
 " style="fill: none; stroke: #868686; stroke-width: 0.7; stroke-linecap: round"/>
    </g>
    <g id="text_14">
     <!-- the constant from the table -->
-    <g style="fill: #1e1e1e" transform="translate(241.201241 38.992538) scale(0.094 -0.094)">
+    <g style="fill: #1e1e1e" transform="translate(306.504 33.632837) scale(0.094 -0.094)">
      <defs>
       <path id="InterTextFig-4d" d="M 1056 2094 
 L 1056 0 
@@ -1253,13 +1253,13 @@ z
     </g>
    </g>
    <g id="patch_6">
-    <path d="M 120.007421 116.631502 
-Q 141.044747 104.93913 162.082072 93.246759 
+    <path d="M 96.177704 47.691094 
+Q 96.547892 49.452369 96.918081 51.213644 
 " style="fill: none; stroke: #868686; stroke-width: 0.7; stroke-linecap: round"/>
    </g>
    <g id="text_15">
     <!-- in a medium at -->
-    <g style="fill: #1b4b9c" transform="translate(61.463172 128.708408) scale(0.094 -0.094)">
+    <g style="fill: #1b4b9c" transform="translate(60.21931 30.089901) scale(0.094 -0.094)">
      <defs>
       <path id="InterMediumFig-4e" d="M 463 0 
 L 463 3494 
@@ -1520,7 +1520,7 @@ z
      <use xlink:href="#InterMediumFig-6a" transform="translate(662.46875 0)"/>
     </g>
     <!-- I = 0.15 mol/L -->
-    <g style="fill: #1b4b9c" transform="translate(61.463172 140.082041) scale(0.094 -0.094)">
+    <g style="fill: #1b4b9c" transform="translate(60.21931 41.463534) scale(0.094 -0.094)">
      <defs>
       <path id="InterMediumFig-16" d="M 1231 4656 
 L 1231 0 
@@ -1697,13 +1697,13 @@ z
     </g>
    </g>
    <g id="patch_7">
-    <path d="M 325.383445 116.440625 
-Q 335.937837 118.800697 346.49223 121.160769 
+    <path d="M 214.970742 130.9783 
+Q 280.698455 136.201082 346.426168 141.423864 
 " style="fill: none; stroke: #868686; stroke-width: 0.7; stroke-linecap: round"/>
    </g>
    <g id="text_16">
     <!-- at pH 7 the table -->
-    <g style="fill: #1e1e1e" transform="translate(248.414376 99.438905) scale(0.094 -0.094)">
+    <g style="fill: #1e1e1e" transform="translate(137.96069 119.805771) scale(0.094 -0.094)">
      <use xlink:href="#InterTextFig-39"/>
      <use xlink:href="#InterTextFig-6a" transform="translate(56.15625 0)"/>
      <use xlink:href="#InterTextFig-143" transform="translate(88.875 0)"/>
@@ -1723,7 +1723,7 @@ Q 335.937837 118.800697 346.49223 121.160769
      <use xlink:href="#InterTextFig-46" transform="translate(718.46875 0)"/>
     </g>
     <!-- promises 19, the -->
-    <g style="fill: #1e1e1e" transform="translate(249.217782 110.812538) scale(0.094 -0.094)">
+    <g style="fill: #1e1e1e" transform="translate(137.96069 131.179404) scale(0.094 -0.094)">
      <defs>
       <path id="InterTextFig-a4" d="M 1884 -63 
 Q 1488 -63 1178 93 
@@ -1789,7 +1789,7 @@ z
      <use xlink:href="#InterTextFig-46" transform="translate(709.921875 0)"/>
     </g>
     <!-- medium gives 7 -->
-    <g style="fill: #1e1e1e" transform="translate(251.702907 122.186171) scale(0.094 -0.094)">
+    <g style="fill: #1e1e1e" transform="translate(137.96069 142.553037) scale(0.094 -0.094)">
      <defs>
       <path id="InterTextFig-45" d="M 1803 -75 
 Q 1369 -75 1034 147 
